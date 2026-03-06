@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00e5ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TechBot Pro">
+<meta name="description" content="Agente IA especializado en tecnología, reparaciones, redes y programación">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<title>TechBot Pro — Agente IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --panel: #111820;
+    --border: #1e2d3d;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #22d3ee;
+    --text: #e2f0ff;
+    --muted: #607b96;
+    --user-bubble: #1a2540;
+    --bot-bubble: #0d1f1f;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    height: -webkit-fill-available;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(12px + var(--safe-top)) 16px 12px;
+    background: linear-gradient(135deg, #0a1628, #0d1f2d);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .logo { display: flex; align-items: center; gap: 10px; }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 16px rgba(0,229,255,0.4);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 16px rgba(0,229,255,0.4); }
+    50% { box-shadow: 0 0 32px rgba(0,229,255,0.8); }
+  }
+
+  .logo-text h1 {
+    font-size: 16px; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .logo-text p {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; color: var(--muted); letter-spacing: 1.5px;
+  }
+
+  .header-right { display: flex; align-items: center; gap: 8px; }
+
+  .status-badge {
+    display: flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 20px;
+    background: rgba(34,211,238,0.1);
+    border: 1px solid rgba(34,211,238,0.3);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--accent3);
+  }
+
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #22c55e;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+
+  /* INSTALL BANNER */
+  #installBanner {
+    display: none;
+    position: relative; z-index: 9;
+    background: linear-gradient(90deg, rgba(124,58,237,0.2), rgba(0,229,255,0.1));
+    border-bottom: 1px solid rgba(0,229,255,0.2);
+    padding: 10px 16px;
+    align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+
+  #installBanner.show { display: flex; }
+
+  #installBanner p {
+    flex: 1; font-size: 12px; color: var(--text);
+    font-family: 'Space Mono', monospace;
+  }
+
+  #installBanner p span { color: var(--accent); font-weight: 700; }
+
+  .install-btn {
+    padding: 6px 14px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none; color: #fff;
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+
+  .dismiss-btn {
+    background: none; border: none;
+    color: var(--muted); cursor: pointer; font-size: 18px; padding: 2px 6px;
+  }
+
+  /* TOPICS */
+  .topics-bar {
+    position: relative; z-index: 9;
+    display: flex; gap: 7px;
+    padding: 9px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto; scrollbar-width: none;
+    flex-shrink: 0;
+  }
+
+  .topics-bar::-webkit-scrollbar { display: none; }
+
+  .topic-chip {
+    white-space: nowrap;
+    padding: 5px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--muted); background: var(--panel);
+    transition: all 0.2s;
+  }
+
+  .topic-chip:active, .topic-chip:hover {
+    border-color: var(--accent); color: var(--accent);
+    background: rgba(0,229,255,0.05);
+  }
+
+  /* NEWS TICKER */
+  .news-bar {
+    position: relative; z-index: 9;
+    background: #060a10;
+    border-bottom: 1px solid var(--border);
+    padding: 5px 0;
+    overflow: hidden;
+    display: flex; align-items: center;
+    flex-shrink: 0;
+  }
+
+  .news-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; color: var(--accent);
+    padding: 0 12px;
+    white-space: nowrap;
+    letter-spacing: 1.5px;
+    border-right: 1px solid var(--border);
+    margin-right: 8px; font-weight: 700;
+  }
+
+  .news-track {
+    display: flex; gap: 50px;
+    animation: ticker 45s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .news-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--muted);
+  }
+
+  .news-item::before { content: '◆ '; color: var(--accent2); }
+
+  /* CHAT */
+  .chat-container {
+    flex: 1;
+    position: relative; z-index: 5;
+    overflow-y: auto;
+    padding: 16px 14px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chat-container::-webkit-scrollbar { width: 3px; }
+  .chat-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* WELCOME */
+  .welcome {
+    text-align: center;
+    padding: 20px 10px 10px;
+    animation: fadeUp 0.6s ease;
+  }
+
+  .welcome-icon {
+    font-size: 48px; display: block; margin-bottom: 12px;
+    filter: drop-shadow(0 0 16px rgba(0,229,255,0.5));
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); }
+  }
+
+  .welcome h2 {
+    font-size: 22px; font-weight: 800;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+
+  .welcome p {
+    color: var(--muted); font-size: 13px;
+    max-width: 320px; margin: 0 auto 20px;
+    line-height: 1.6;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .quick-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 8px; max-width: 400px; margin: 0 auto;
+  }
+
+  .quick-card {
+    padding: 12px; border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    cursor: pointer; text-align: left;
+    transition: all 0.2s;
+    display: flex; align-items: flex-start; gap: 8px;
+    -webkit-user-select: none;
+  }
+
+  .quick-card:active {
+    border-color: var(--accent);
+    background: rgba(0,229,255,0.05);
+    transform: scale(0.97);
+  }
+
+  .quick-card .icon { font-size: 22px; }
+
+  .quick-card strong {
+    display: block; font-size: 12px; font-weight: 700;
+    color: var(--text); margin-bottom: 2px;
+  }
+
+  .quick-card span {
+    font-size: 10px; color: var(--muted);
+    line-height: 1.4; font-family: 'Space Mono', monospace;
+  }
+
+  /* MESSAGES */
+  .message {
+    display: flex; gap: 10px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { flex-direction: row-reverse; }
+
+  .avatar {
+    width: 30px; height: 30px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .avatar.bot { background: linear-gradient(135deg, var(--accent2), var(--accent)); box-shadow: 0 0 10px rgba(0,229,255,0.3); }
+  .avatar.user { background: linear-gradient(135deg, #1e3a5f, #2563eb); }
+
+  .bubble {
+    max-width: 78%;
+    padding: 10px 14px; border-radius: 14px;
+    font-size: 13px; line-height: 1.65;
+  }
+
+  .bot .bubble {
+    background: var(--bot-bubble);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-top-left-radius: 4px; color: #c9e0f0;
+  }
+
+  .user .bubble {
+    background: var(--user-bubble);
+    border: 1px solid rgba(37,99,235,0.3);
+    border-top-right-radius: 4px; color: var(--text);
+  }
+
+  .bubble code {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    background: rgba(0,0,0,0.3); padding: 2px 5px;
+    border-radius: 4px; color: var(--accent);
+  }
+
+  .bubble pre {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    padding: 10px; border-radius: 8px;
+    margin: 8px 0; overflow-x: auto;
+    color: #7dd3fc; white-space: pre-wrap;
+  }
+
+  .bubble strong { color: var(--accent3); font-weight: 700; }
+  .bubble em { color: #a5b4fc; font-style: normal; font-weight: 600; }
+
+  /* TYPING */
+  .typing-bubble {
+    display: flex; align-items: center; gap: 4px;
+    padding: 12px 16px;
+  }
+
+  .typing-bubble span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); display: inline-block;
+    animation: bounce 1.2s ease infinite; opacity: 0.7;
+  }
+
+  .typing-bubble span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-bubble span:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes bounce {
+    0%,80%,100% { transform: translateY(0); opacity: 0.5; }
+    40% { transform: translateY(-7px); opacity: 1; }
+  }
+
+  /* INPUT */
+  .input-area {
+    position: relative; z-index: 10;
+    padding: 12px 14px calc(12px + var(--safe-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .input-wrap {
+    display: flex; gap: 8px; align-items: flex-end;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 8px 12px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .input-wrap:focus-within {
+    border-color: rgba(0,229,255,0.5);
+    box-shadow: 0 0 16px rgba(0,229,255,0.1);
+  }
+
+  textarea {
+    flex: 1; background: none; border: none; outline: none;
+    resize: none; color: var(--text);
+    font-family: 'Syne', sans-serif; font-size: 14px;
+    line-height: 1.5; max-height: 100px; min-height: 22px;
+    overflow-y: auto;
+  }
+
+  textarea::placeholder { color: var(--muted); }
+
+  .send-btn {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; transition: all 0.2s; flex-shrink: 0;
+    box-shadow: 0 3px 12px rgba(0,229,255,0.3);
+  }
+
+  .send-btn:active:not(:disabled) { transform: scale(0.92); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .input-hint {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; color: var(--muted);
+    margin-top: 6px; letter-spacing: 0.5px;
+  }
+
+  /* OFFLINE TOAST */
+  #offlineToast {
+    display: none;
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    background: #1a0a0a; border: 1px solid #ef4444;
+    color: #fca5a5; padding: 8px 16px; border-radius: 10px;
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    z-index: 100; white-space: nowrap;
+  }
+
+  #offlineToast.show { display: block; animation: fadeUp 0.3s ease; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🤖</div>
+    <div class="logo-text">
+      <h1>TechBot Pro</h1>
+      <p>AGENTE IA · SOPORTE TÉCNICO</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      <span id="statusText">EN LÍNEA</span>
+    </div>
+  </div>
+</header>
+
+<!-- Install Banner -->
+<div id="installBanner">
+  <p>📲 <span>Instalá TechBot Pro</span> en tu dispositivo para usarlo como app</p>
+  <button class="install-btn" onclick="installPWA()">Instalar</button>
+  <button class="dismiss-btn" onclick="dismissBanner()">✕</button>
+</div>
+
+<div class="topics-bar">
+  <div class="topic-chip" onclick="setTopic('Reparación de PC')">🖥️ Reparar PC</div>
+  <div class="topic-chip" onclick="setTopic('Reparación de notebook')">💻 Notebook</div>
+  <div class="topic-chip" onclick="setTopic('Instalación de redes')">🌐 Redes</div>
+  <div class="topic-chip" onclick="setTopic('Asesoramiento tecnológico')">💡 Asesoría</div>
+  <div class="topic-chip" onclick="setTopic('Programación')">👨‍💻 Programación</div>
+  <div class="topic-chip" onclick="setTopic('Hardware y componentes')">⚙️ Hardware</div>
+  <div class="topic-chip" onclick="setTopic('Seguridad informática')">🔐 Seguridad</div>
+  <div class="topic-chip" onclick="setTopic('Últimas noticias de tecnología')">📰 Noticias</div>
+</div>
+
+<div class="news-bar">
+  <div class="news-label">// LIVE</div>
+  <div class="news-track">
+    <span class="news-item">WiFi 7 llega a routers de consumo</span>
+    <span class="news-item">Python 3.14 mejora rendimiento 40%</span>
+    <span class="news-item">NVIDIA RTX 5090 rompe records</span>
+    <span class="news-item">USB4 v2.0 alcanza 80 Gbps</span>
+    <span class="news-item">Apple M4 Pro supera expectativas</span>
+    <span class="news-item">Linux Kernel 6.12 con RISC-V mejorado</span>
+    <span class="news-item">Quantum computing: 1000 qubits estables</span>
+    <span class="news-item">WiFi 7 llega a routers de consumo</span>
+    <span class="news-item">Python 3.14 mejora rendimiento 40%</span>
+    <span class="news-item">NVIDIA RTX 5090 rompe records</span>
+    <span class="news-item">USB4 v2.0 alcanza 80 Gbps</span>
+    <span class="news-item">Apple M4 Pro supera expectativas</span>
+    <span class="news-item">Linux Kernel 6.12 con RISC-V mejorado</span>
+    <span class="news-item">Quantum computing: 1000 qubits estables</span>
+  </div>
+</div>
+
+<div class="chat-container" id="chatContainer">
+  <div class="welcome" id="welcome">
+    <span class="welcome-icon">🤖</span>
+    <h2>Hola, soy TechBot Pro</h2>
+    <p>Tu agente IA de tecnología. Preguntame sobre reparaciones, redes, programación y más.</p>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="quickAsk('Mi PC no enciende, ¿qué puede ser?')">
+        <span class="icon">🔌</span>
+        <div><strong>PC no enciende</strong><span>Diagnóstico paso a paso</span></div>
+      </div>
+      <div class="quick-card" onclick="quickAsk('¿Cómo configuro una red WiFi segura?')">
+        <span class="icon">📡</span>
+        <div><strong>WiFi seguro</strong><span>Config y buenas prácticas</span></div>
+      </div>
+      <div class="quick-card" onclick="quickAsk('¿Cuáles son las últimas noticias de tecnología?')">
+        <span class="icon">📰</span>
+        <div><strong>Noticias tech</strong><span>Lo más reciente</span></div>
+      </div>
+      <div class="quick-card" onclick="quickAsk('¿Qué laptop me recomendás para programar?')">
+        <span class="icon">💡</span>
+        <div><strong>Asesoramiento</strong><span>Equipos y compras</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="offlineToast">⚠️ Sin conexión — el agente necesita internet</div>
+
+<div class="input-area">
+  <div class="input-wrap">
+    <textarea
+      id="userInput"
+      placeholder="Preguntame sobre tech, reparaciones, redes..."
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+  </div>
+  <p class="input-hint">TechBot Pro PWA · Con búsqueda web en tiempo real</p>
+</div>
+
+<script>
+// ── SERVICE WORKER ──
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('SW registrado'))
+      .catch(e => console.log('SW error:', e));
+  });
+}
+
+// ── PWA INSTALL ──
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+
+async function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+}
+
+function dismissBanner() {
+  document.getElementById('installBanner').classList.remove('show');
+}
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').classList.remove('show');
+});
+
+// ── OFFLINE DETECTION ──
+function updateOnlineStatus() {
+  const dot = document.querySelector('.status-dot');
+  const txt = document.getElementById('statusText');
+  if (navigator.onLine) {
+    dot.style.background = '#22c55e';
+    txt.textContent = 'EN LÍNEA';
+    document.getElementById('offlineToast').classList.remove('show');
+  } else {
+    dot.style.background = '#ef4444';
+    txt.textContent = 'SIN RED';
+    document.getElementById('offlineToast').classList.add('show');
+  }
+}
+
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+
+// ── SYSTEM PROMPT ──
+const SYSTEM_PROMPT = `Eres TechBot Pro, un agente de inteligencia artificial especializado en tecnología con experiencia en:
+
+🖥️ REPARACIÓN DE PC Y NOTEBOOK:
+- Diagnóstico de hardware (no enciende, pantalla rota, teclado, batería, etc.)
+- Problemas de software, drivers, actualizaciones
+- Limpieza de virus y malware
+- Optimización del sistema
+- Cambio y recomendación de componentes
+
+🌐 REDES E INSTALACIONES:
+- Configuración de routers, switches y access points
+- Instalación de redes cableadas (ethernet) e inalámbricas (WiFi)
+- Resolución de problemas de conectividad
+- Seguridad en redes (firewall, VPN, WPA3)
+- Redes empresariales y domésticas
+
+💡 ASESORAMIENTO TECNOLÓGICO:
+- Recomendación de equipos según necesidad y presupuesto
+- Comparativas de hardware
+- Mejores prácticas de mantenimiento
+- Actualización y upgrades de equipos
+
+👨‍💻 PROGRAMACIÓN Y DESARROLLO:
+- Tendencias actuales (IA, cloud, DevOps, mobile)
+- Lenguajes de programación y frameworks
+- Herramientas de desarrollo
+
+📰 NOTICIAS TECNOLÓGICAS:
+- Últimos lanzamientos de hardware
+- Actualizaciones de software
+- Tendencias en IA y computación
+
+Responde siempre en español, de forma clara y organizada. Usa emojis para hacer las respuestas visuales. Para problemas técnicos, da pasos numerados. Cuando des comandos o código, usa formato de código. Para diagnósticos, empieza por lo más simple.`;
+
+let isLoading = false;
+let conversationHistory = [];
+
+function formatText(text) {
+  text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g, (_, lang, code) => `<pre>${code.trim()}</pre>`);
+  text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  text = text.replace(/^### (.+)$/gm, '<strong>$1</strong>');
+  text = text.replace(/^## (.+)$/gm, '<strong style="font-size:15px;color:var(--accent)">$1</strong>');
+  text = text.replace(/^# (.+)$/gm, '<strong style="font-size:17px;color:var(--accent)">$1</strong>');
+  text = text.replace(/\n/g, '<br>');
+  return text;
+}
+
+function addMessage(role, text, isTyping = false) {
+  const container = document.getElementById('chatContainer');
+  const welcome = document.getElementById('welcome');
+  if (welcome) welcome.remove();
+
+  const div = document.createElement('div');
+  div.className = `message ${role}`;
+  if (isTyping) div.id = 'typing-msg';
+
+  const bubbleContent = isTyping
+    ? `<div class="typing-bubble"><span></span><span></span><span></span></div>`
+    : formatText(text);
+
+  div.innerHTML = `
+    <div class="avatar ${role === 'bot' ? 'bot' : 'user'}">${role === 'bot' ? '🤖' : '👤'}</div>
+    <div class="bubble">${bubbleContent}</div>
+  `;
+
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-msg');
+  if (t) t.remove();
+}
+
+async function callAPI(userMessage) {
+  conversationHistory.push({ role: 'user', content: userMessage });
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: SYSTEM_PROMPT,
+      tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+      messages: conversationHistory
+    })
+  });
+
+  const data = await res.json();
+  const fullText = (data.content || [])
+    .filter(b => b.type === 'text')
+    .map(b => b.text)
+    .join('\n') || 'No pude procesar la consulta. Intenta de nuevo.';
+
+  conversationHistory.push({ role: 'assistant', content: fullText });
+  return fullText;
+}
+
+async function sendMessage(customText) {
+  const input = document.getElementById('userInput');
+  const text = customText || input.value.trim();
+  if (!text || isLoading) return;
+
+  if (!navigator.onLine) {
+    document.getElementById('offlineToast').classList.add('show');
+    setTimeout(() => document.getElementById('offlineToast').classList.remove('show'), 3000);
+    return;
+  }
+
+  if (!customText) input.value = '';
+  input.style.height = 'auto';
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+
+  addMessage('user', text);
+  addMessage('bot', '', true);
+
+  try {
+    const reply = await callAPI(text);
+    removeTyping();
+    addMessage('bot', reply);
+  } catch (err) {
+    removeTyping();
+    addMessage('bot', '⚠️ Error al conectar con el agente. Verificá tu conexión e intentá de nuevo.');
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+  input.focus();
+}
+
+function quickAsk(text) { sendMessage(text); }
+
+function setTopic(topic) {
+  document.getElementById('userInput').value = topic + ': ';
+  document.getElementById('userInput').focus();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+</script>
+</body>
+</html>
