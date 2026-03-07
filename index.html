@@ -198,7 +198,7 @@ textarea::placeholder{color:var(--muted)}
     </div>
     <input class="key-input" id="apiKeyInput" type="password" placeholder="AIza..."/>
     <button class="setup-btn" onclick="saveKey()">⚡ ACTIVAR SISTEMA</button>
-    <p class="setup-error" id="setupError">⚠️ La clave debe empezar con AIza</p>
+    <p class="setup-error" id="setupError">⚠️ Ingresá una clave válida</p>
   </div>
 </div>
 
@@ -334,7 +334,7 @@ try{repairHistory=JSON.parse(localStorage.getItem('techbot_history')||'[]')}catc
 // SETUP
 function saveKey(){
   const val=document.getElementById('apiKeyInput').value.trim();
-  if(!val.startsWith('AIza')){document.getElementById('setupError').style.display='block';return}
+  if(!val||val.length<10){document.getElementById('setupError').style.display='block';return}
   API_KEY=val;
   document.getElementById('setupScreen').style.display='none';
   renderHistory();
