@@ -3,258 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#00e5ff">
+<meta name="theme-color" content="#00ff88">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TechBot Pro">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192x192.png">
-<title>TechBot Pro — Agente IA</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<title>TechBot Pro v2 — Diagnóstico Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:#080c10;--surface:#0d1117;--panel:#111820;--border:#1e2d3d;
-    --accent:#00e5ff;--accent2:#7c3aed;--accent3:#22d3ee;
-    --text:#e2f0ff;--muted:#607b96;--user-bubble:#1a2540;--bot-bubble:#0d1f1f;
-    --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;height:-webkit-fill-available;overflow:hidden}
-  body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
-  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+:root{
+  --bg:#050810;--surface:#080d14;--panel:#0c1220;--border:#162030;
+  --accent:#00ff88;--accent2:#ff6b35;--accent3:#00d4ff;--accent4:#ffd700;
+  --text:#d4e8ff;--muted:#4a6080;--danger:#ff4757;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;height:-webkit-fill-available;overflow:hidden}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.02) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scan 5s linear infinite;pointer-events:none;z-index:1;opacity:0.3}
+@keyframes scan{0%{top:-2px}100%{top:100%}}
 
-  /* SETUP */
-  #setupScreen{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
-  .setup-card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:30px 24px;max-width:380px;width:100%;text-align:center}
-  .setup-icon{font-size:52px;display:block;margin-bottom:16px;animation:float 3s ease-in-out infinite}
-  .setup-card h2{font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
-  .setup-card p{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:20px}
-  .setup-card a{color:var(--accent);text-decoration:none}
-  .steps{text-align:left;background:var(--surface);border-radius:12px;padding:14px 16px;margin-bottom:18px;border:1px solid var(--border)}
-  .steps p{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);line-height:2;margin:0}
-  .steps span{color:var(--accent);font-weight:700}
-  .key-input{width:100%;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Space Mono',monospace;font-size:13px;outline:none;margin-bottom:12px;transition:border-color 0.3s}
-  .key-input:focus{border-color:var(--accent)}
-  .key-input::placeholder{color:var(--muted)}
-  .setup-btn{width:100%;padding:13px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(0,229,255,0.3)}
-  .setup-btn:active{transform:scale(0.97)}
-  .setup-error{color:#f87171;font-family:'Space Mono',monospace;font-size:11px;margin-top:10px;display:none}
+/* SETUP */
+#setupScreen{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.setup-card{background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:28px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(0,255,136,0.1)}
+.setup-icon{font-size:48px;display:block;margin-bottom:14px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.setup-card h2{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:6px;letter-spacing:1px}
+.setup-card>p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.setup-steps{text-align:left;background:var(--surface);border-radius:10px;padding:12px 14px;margin-bottom:16px;border:1px solid var(--border)}
+.setup-steps p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);line-height:2.2}
+.setup-steps a{color:var(--accent);text-decoration:none}
+.setup-steps strong{color:var(--accent3)}
+.key-input{width:100%;padding:11px 13px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;margin-bottom:10px;transition:border-color 0.3s}
+.key-input:focus{border-color:var(--accent)}
+.key-input::placeholder{color:var(--muted)}
+.setup-btn{width:100%;padding:12px;border-radius:8px;background:linear-gradient(135deg,#00aa55,var(--accent));border:none;color:#050810;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:1px}
+.setup-btn:active{transform:scale(0.97)}
+.setup-error{color:var(--danger);font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:8px;display:none}
 
-  /* HEADER */
-  header{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + var(--safe-top)) 16px 12px;background:linear-gradient(135deg,#0a1628,#0d1f2d);border-bottom:1px solid var(--border);flex-shrink:0}
-  .logo{display:flex;align-items:center;gap:10px}
-  .logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 16px rgba(0,229,255,0.4);animation:pulse 3s ease-in-out infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 16px rgba(0,229,255,0.4)}50%{box-shadow:0 0 32px rgba(0,229,255,0.8)}}
-  .logo-text h1{font-size:16px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .logo-text p{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1.5px}
-  .status-badge{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);font-family:'Space Mono',monospace;font-size:10px;color:var(--accent3)}
-  .status-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 2s ease-in-out infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-  .key-btn{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:5px 9px;font-size:11px;cursor:pointer;font-family:'Space Mono',monospace;transition:all 0.2s}
-  .key-btn:active{border-color:var(--accent);color:var(--accent)}
+/* HEADER */
+header{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + var(--safe-top)) 14px 10px;background:linear-gradient(135deg,#060c18,#08111f);border-bottom:1px solid var(--border);flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#005530,var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px rgba(0,255,136,0.4);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(0,255,136,0.4)}50%{box-shadow:0 0 28px rgba(0,255,136,0.7)}}
+.logo-text h1{font-size:15px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.logo-text p{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1.5px}
+.hdr-right{display:flex;align-items:center;gap:6px}
+.status-badge{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.25);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent)}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#00ff88;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.icon-btn{background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:4px 8px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace}
 
-  /* INSTALL BANNER */
-  #installBanner{display:none;position:relative;z-index:9;background:linear-gradient(90deg,rgba(124,58,237,0.2),rgba(0,229,255,0.1));border-bottom:1px solid rgba(0,229,255,0.2);padding:10px 16px;align-items:center;gap:10px;flex-shrink:0}
-  #installBanner.show{display:flex}
-  #installBanner p{flex:1;font-size:12px;color:var(--text);font-family:'Space Mono',monospace}
-  #installBanner p span{color:var(--accent);font-weight:700}
-  .install-btn{padding:6px 14px;border-radius:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;color:#fff;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-  .dismiss-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:2px 6px}
+/* TABS */
+.tabs{position:relative;z-index:9;display:flex;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+.tab{flex:1;padding:9px 4px;text-align:center;font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;letter-spacing:0.3px}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);background:rgba(0,255,136,0.04)}
 
-  /* TOPICS */
-  .topics-bar{position:relative;z-index:9;display:flex;gap:7px;padding:9px 14px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
-  .topics-bar::-webkit-scrollbar{display:none}
-  .topic-chip{white-space:nowrap;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);color:var(--muted);background:var(--panel);transition:all 0.2s}
-  .topic-chip:active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,0.05)}
+/* PANELS */
+.panel{display:none;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.panel.active{display:flex;flex-direction:column}
+.panel::-webkit-scrollbar{width:3px}
+.panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
-  /* NEWS */
-  .news-bar{position:relative;z-index:9;background:#060a10;border-bottom:1px solid var(--border);padding:5px 0;overflow:hidden;display:flex;align-items:center;flex-shrink:0}
-  .news-label{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent);padding:0 12px;white-space:nowrap;letter-spacing:1.5px;border-right:1px solid var(--border);margin-right:8px;font-weight:700}
-  .news-track{display:flex;gap:50px;animation:ticker 45s linear infinite;white-space:nowrap}
-  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .news-item{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)}
-  .news-item::before{content:'◆ ';color:var(--accent2)}
+/* CHAT */
+.chat-messages{flex:1;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.chat-messages::-webkit-scrollbar{width:3px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
-  /* CHAT */
-  .chat-container{flex:1;position:relative;z-index:5;overflow-y:auto;padding:16px 14px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-  .chat-container::-webkit-scrollbar{width:3px}
-  .chat-container::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+/* WELCOME */
+.welcome{text-align:center;padding:16px 10px;animation:fadeUp 0.5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.welcome-icon{font-size:42px;display:block;margin-bottom:10px;filter:drop-shadow(0 0 14px rgba(0,255,136,0.5));animation:float 3s ease-in-out infinite}
+.welcome h2{font-size:18px;font-weight:700;color:var(--accent);margin-bottom:6px;letter-spacing:1px}
+.welcome p{color:var(--muted);font-size:11px;max-width:300px;margin:0 auto 16px;line-height:1.6;font-family:'JetBrains Mono',monospace}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;max-width:420px;margin:0 auto}
+.quick-card{padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--panel);cursor:pointer;text-align:left;display:flex;align-items:flex-start;gap:7px;transition:all 0.2s}
+.quick-card:active{border-color:var(--accent);background:rgba(0,255,136,0.05);transform:scale(0.97)}
+.quick-card .qi{font-size:18px}
+.quick-card strong{display:block;font-size:11px;font-weight:700;color:var(--text);margin-bottom:1px}
+.quick-card span{font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace}
 
-  /* WELCOME */
-  .welcome{text-align:center;padding:20px 10px 10px;animation:fadeUp 0.6s ease}
-  .welcome-icon{font-size:48px;display:block;margin-bottom:12px;filter:drop-shadow(0 0 16px rgba(0,229,255,0.5));animation:float 3s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  .welcome h2{font-size:22px;font-weight:800;background:linear-gradient(135deg,#fff,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
-  .welcome p{color:var(--muted);font-size:13px;max-width:320px;margin:0 auto 20px;line-height:1.6;font-family:'Space Mono',monospace}
-  .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:400px;margin:0 auto}
-  .quick-card{padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--panel);cursor:pointer;text-align:left;transition:all 0.2s;display:flex;align-items:flex-start;gap:8px;-webkit-user-select:none}
-  .quick-card:active{border-color:var(--accent);background:rgba(0,229,255,0.05);transform:scale(0.97)}
-  .quick-card .icon{font-size:22px}
-  .quick-card strong{display:block;font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
-  .quick-card span{font-size:10px;color:var(--muted);line-height:1.4;font-family:'Space Mono',monospace}
+/* MESSAGES */
+.message{display:flex;gap:8px;margin-bottom:12px;animation:fadeUp 0.3s ease}
+.message.user{flex-direction:row-reverse}
+.avatar{width:27px;height:27px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:2px}
+.avatar.bot{background:linear-gradient(135deg,#005530,var(--accent));box-shadow:0 0 8px rgba(0,255,136,0.3)}
+.avatar.user{background:linear-gradient(135deg,#1a3a5f,#2563eb)}
+.bubble{max-width:82%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.6}
+.bot .bubble{background:#081510;border:1px solid rgba(0,255,136,0.15);border-top-left-radius:3px;color:#b8dfc8}
+.user .bubble{background:var(--panel);border:1px solid rgba(37,99,235,0.3);border-top-right-radius:3px;color:var(--text)}
+.bubble code{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(0,0,0,0.4);padding:2px 5px;border-radius:3px;color:var(--accent)}
+.bubble pre{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(0,0,0,0.5);border:1px solid var(--border);border-left:3px solid var(--accent);padding:9px;border-radius:7px;margin:7px 0;overflow-x:auto;color:#7dffb8;white-space:pre-wrap}
+.bubble strong{color:var(--accent3);font-weight:700}
+.bubble em{color:var(--accent4);font-style:normal;font-weight:600}
+.img-preview-msg{max-width:180px;border-radius:8px;border:1px solid var(--accent);margin-bottom:5px;display:block}
 
-  /* MESSAGES */
-  .message{display:flex;gap:10px;margin-bottom:16px;animation:fadeUp 0.3s ease}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-  .message.user{flex-direction:row-reverse}
-  .avatar{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:2px}
-  .avatar.bot{background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 0 10px rgba(0,229,255,0.3)}
-  .avatar.user{background:linear-gradient(135deg,#1e3a5f,#2563eb)}
-  .bubble{max-width:78%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.65}
-  .bot .bubble{background:var(--bot-bubble);border:1px solid rgba(0,229,255,0.15);border-top-left-radius:4px;color:#c9e0f0}
-  .user .bubble{background:var(--user-bubble);border:1px solid rgba(37,99,235,0.3);border-top-right-radius:4px;color:var(--text)}
-  .bubble code{font-family:'Space Mono',monospace;font-size:11px;background:rgba(0,0,0,0.3);padding:2px 5px;border-radius:4px;color:var(--accent)}
-  .bubble pre{font-family:'Space Mono',monospace;font-size:11px;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-left:3px solid var(--accent);padding:10px;border-radius:8px;margin:8px 0;overflow-x:auto;color:#7dd3fc;white-space:pre-wrap}
-  .bubble strong{color:var(--accent3);font-weight:700}
-  .bubble em{color:#a5b4fc;font-style:normal;font-weight:600}
+/* TYPING */
+.typing-bubble{display:flex;align-items:center;gap:4px;padding:10px 13px}
+.typing-bubble span{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;animation:bounce 1.2s ease infinite;opacity:0.7}
+.typing-bubble span:nth-child(2){animation-delay:0.15s}.typing-bubble span:nth-child(3){animation-delay:0.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:0.5}40%{transform:translateY(-7px);opacity:1}}
 
-  /* TYPING */
-  .typing-bubble{display:flex;align-items:center;gap:4px;padding:12px 16px}
-  .typing-bubble span{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;animation:bounce 1.2s ease infinite;opacity:0.7}
-  .typing-bubble span:nth-child(2){animation-delay:0.15s}.typing-bubble span:nth-child(3){animation-delay:0.3s}
-  @keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:0.5}40%{transform:translateY(-7px);opacity:1}}
+/* INPUT */
+.input-area{position:relative;z-index:10;padding:8px 12px calc(8px + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
+.input-tools{display:flex;gap:5px;margin-bottom:7px;overflow-x:auto;scrollbar-width:none}
+.input-tools::-webkit-scrollbar{display:none}
+.tool-btn{white-space:nowrap;padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:10px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all 0.2s;flex-shrink:0}
+.tool-btn:active{border-color:var(--accent);color:var(--accent);background:rgba(0,255,136,0.08)}
+.tool-btn.orange{border-color:rgba(255,107,53,0.3);color:var(--accent2)}
+#imagePreviewBar{display:none;align-items:center;gap:7px;padding:5px 0;margin-bottom:6px}
+#imagePreviewBar img{width:38px;height:38px;border-radius:5px;border:1px solid var(--accent);object-fit:cover}
+#imagePreviewBar span{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);flex:1}
+#removeImg{background:none;border:none;color:var(--danger);cursor:pointer;font-size:15px}
+.input-wrap{display:flex;gap:7px;align-items:flex-end;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:7px 10px;transition:all 0.3s}
+.input-wrap:focus-within{border-color:rgba(0,255,136,0.4);box-shadow:0 0 12px rgba(0,255,136,0.07)}
+textarea{flex:1;background:none;border:none;outline:none;resize:none;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;line-height:1.5;max-height:90px;min-height:22px;overflow-y:auto}
+textarea::placeholder{color:var(--muted)}
+.send-btn{width:33px;height:33px;border-radius:8px;background:linear-gradient(135deg,#005530,var(--accent));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;box-shadow:0 3px 10px rgba(0,255,136,0.25)}
+.send-btn:active:not(:disabled){transform:scale(0.9)}
+.send-btn:disabled{opacity:0.4;cursor:not-allowed}
+#fileInput{display:none}
 
-  /* INPUT */
-  .input-area{position:relative;z-index:10;padding:12px 14px calc(12px + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
-  .input-wrap{display:flex;gap:8px;align-items:flex-end;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:8px 12px;transition:border-color 0.3s,box-shadow 0.3s}
-  .input-wrap:focus-within{border-color:rgba(0,229,255,0.5);box-shadow:0 0 16px rgba(0,229,255,0.1)}
-  textarea{flex:1;background:none;border:none;outline:none;resize:none;color:var(--text);font-family:'Syne',sans-serif;font-size:14px;line-height:1.5;max-height:100px;min-height:22px;overflow-y:auto}
-  textarea::placeholder{color:var(--muted)}
-  .send-btn{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;box-shadow:0 3px 12px rgba(0,229,255,0.3);transition:all 0.2s}
-  .send-btn:active:not(:disabled){transform:scale(0.92)}
-  .send-btn:disabled{opacity:0.4;cursor:not-allowed}
-  .input-hint{text-align:center;font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);margin-top:6px}
+/* DIAGNÓSTICO */
+.diag-panel{padding:12px}
+.section-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:1.5px;margin-bottom:10px}
+.symptom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.symptom-card{padding:11px;border-radius:9px;border:1px solid var(--border);background:var(--panel);cursor:pointer;transition:all 0.2s;text-align:center}
+.symptom-card:active{border-color:var(--accent2);background:rgba(255,107,53,0.07);transform:scale(0.97)}
+.symptom-card .si{font-size:24px;display:block;margin-bottom:4px}
+.symptom-card p{font-size:12px;font-weight:600;color:var(--text)}
+.symptom-card span{font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace}
 
-  /* OFFLINE */
-  #offlineToast{display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1a0a0a;border:1px solid #ef4444;color:#fca5a5;padding:8px 16px;border-radius:10px;font-family:'Space Mono',monospace;font-size:11px;z-index:100;white-space:nowrap}
-  #offlineToast.show{display:block;animation:fadeUp 0.3s ease}
+/* COMPONENTES */
+.comp-panel{padding:12px;display:flex;flex-direction:column;gap:9px}
+.search-comp{width:100%;padding:10px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;transition:border-color 0.3s}
+.search-comp:focus{border-color:var(--accent)}
+.search-comp::placeholder{color:var(--muted)}
+.action-btn{width:100%;padding:10px;border-radius:8px;background:linear-gradient(135deg,#005530,var(--accent));border:none;color:#050810;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:1px}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:4px 10px;border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:10px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all 0.2s}
+.chip:active{border-color:var(--accent3);color:var(--accent3)}
+.comp-result{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px;display:none;animation:fadeUp 0.3s ease}
+.comp-result.show{display:block}
+.comp-result h3{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.ctag{padding:2px 8px;border-radius:8px;font-size:9px;font-family:'JetBrains Mono',monospace}
+.tag-vital{background:rgba(255,71,87,0.15);color:#ff6b7a;border:1px solid rgba(255,71,87,0.3)}
+.tag-sec{background:rgba(255,215,0,0.1);color:var(--accent4);border:1px solid rgba(255,215,0,0.3)}
+.tag-v{background:rgba(0,212,255,0.1);color:var(--accent3);border:1px solid rgba(0,212,255,0.3)}
+.comp-result p{font-size:12px;color:#b8dfc8;line-height:1.6;margin-bottom:6px}
+.comp-result p strong{color:var(--accent3)}
+
+/* HISTORIAL */
+.history-panel{padding:12px;display:flex;flex-direction:column;gap:7px}
+.history-empty{text-align:center;padding:36px 20px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;line-height:2}
+.history-item{padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:var(--panel);cursor:pointer;transition:all 0.2s}
+.history-item:active{border-color:var(--accent3);background:rgba(0,212,255,0.04)}
+.hi-date{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-bottom:3px}
+.hi-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.hi-prev{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi-badge{display:inline-block;padding:2px 7px;border-radius:8px;font-size:9px;font-family:'JetBrains Mono',monospace;margin-bottom:3px}
+.b-hw{background:rgba(255,107,53,0.12);color:var(--accent2);border:1px solid rgba(255,107,53,0.25)}
+.b-sw{background:rgba(0,212,255,0.12);color:var(--accent3);border:1px solid rgba(0,212,255,0.25)}
+.b-red{background:rgba(0,255,136,0.08);color:var(--accent);border:1px solid rgba(0,255,136,0.25)}
+.clear-btn{padding:8px;border-radius:8px;border:1px solid rgba(255,71,87,0.3);background:none;color:var(--danger);font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;width:100%;margin-top:2px}
+
+/* OFFLINE */
+#offlineToast{display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1a0808;border:1px solid var(--danger);color:#ff8080;padding:6px 13px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:10px;z-index:100;white-space:nowrap}
+#offlineToast.show{display:block;animation:fadeUp 0.3s ease}
+
+/* INSTALL BANNER */
+#installBanner{display:none;position:relative;z-index:9;background:rgba(0,255,136,0.04);border-bottom:1px solid rgba(0,255,136,0.15);padding:7px 13px;align-items:center;gap:7px;flex-shrink:0}
+#installBanner.show{display:flex}
+#installBanner p{flex:1;font-size:10px;color:var(--text);font-family:'JetBrains Mono',monospace}
+#installBanner p span{color:var(--accent)}
+.install-btn{padding:4px 11px;border-radius:6px;background:linear-gradient(135deg,#005530,var(--accent));border:none;color:#050810;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;cursor:pointer}
+.dismiss-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px}
 </style>
 </head>
 <body>
 
-<!-- SETUP SCREEN -->
 <div id="setupScreen">
   <div class="setup-card">
-    <span class="setup-icon">🔑</span>
-    <h2>Activar TechBot Pro</h2>
-    <p>Necesitás una API Key gratuita de Google Gemini para usar el agente.</p>
-    <div class="steps">
-      <p><span>1.</span> Entrá a <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></p>
-      <p><span>2.</span> Iniciá sesión con tu cuenta de Gmail</p>
-      <p><span>3.</span> Clic en <strong style="color:var(--accent3)">Get API Key → Create API Key</strong></p>
-      <p><span>4.</span> Copiá la clave y pegala acá abajo</p>
+    <span class="setup-icon">🔧</span>
+    <h2>TECHBOT PRO v2</h2>
+    <p>Sistema de diagnóstico profesional de hardware y software.</p>
+    <div class="setup-steps">
+      <p><span style="color:var(--accent)">1.</span> Entrá a <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></p>
+      <p><span style="color:var(--accent)">2.</span> Iniciá sesión con Gmail</p>
+      <p><span style="color:var(--accent)">3.</span> Clic en <strong>Get API Key → Create API Key</strong></p>
+      <p><span style="color:var(--accent)">4.</span> Copiá la clave y pegala abajo</p>
     </div>
-    <input class="key-input" id="apiKeyInput" type="password" placeholder="AIza..." />
-    <button class="setup-btn" onclick="saveKey()">🚀 Activar Agente</button>
+    <input class="key-input" id="apiKeyInput" type="password" placeholder="AIza..."/>
+    <button class="setup-btn" onclick="saveKey()">⚡ ACTIVAR SISTEMA</button>
     <p class="setup-error" id="setupError">⚠️ La clave debe empezar con AIza</p>
   </div>
 </div>
 
 <header>
   <div class="logo">
-    <div class="logo-icon">🤖</div>
+    <div class="logo-icon">🔧</div>
     <div class="logo-text">
-      <h1>TechBot Pro</h1>
-      <p>AGENTE IA · SOPORTE TÉCNICO</p>
+      <h1>TECHBOT PRO v2</h1>
+      <p>DIAGNÓSTICO PROFESIONAL</p>
     </div>
   </div>
-  <div style="display:flex;align-items:center;gap:8px">
-    <div class="status-badge">
-      <div class="status-dot"></div>
-      <span id="statusText">EN LÍNEA</span>
-    </div>
-    <button class="key-btn" onclick="resetKey()" title="Cambiar API Key">🔑</button>
+  <div class="hdr-right">
+    <div class="status-badge"><div class="status-dot"></div><span id="statusText">ONLINE</span></div>
+    <button class="icon-btn" onclick="resetKey()">🔑</button>
   </div>
 </header>
 
 <div id="installBanner">
-  <p>📲 <span>Instalá TechBot Pro</span> en tu dispositivo</p>
+  <p>📲 <span>Instalá TechBot Pro v2</span> como app</p>
   <button class="install-btn" onclick="installPWA()">Instalar</button>
   <button class="dismiss-btn" onclick="dismissBanner()">✕</button>
 </div>
 
-<div class="topics-bar">
-  <div class="topic-chip" onclick="setTopic('Reparación de PC')">🖥️ Reparar PC</div>
-  <div class="topic-chip" onclick="setTopic('Reparación de notebook')">💻 Notebook</div>
-  <div class="topic-chip" onclick="setTopic('Instalación de redes')">🌐 Redes</div>
-  <div class="topic-chip" onclick="setTopic('Asesoramiento tecnológico')">💡 Asesoría</div>
-  <div class="topic-chip" onclick="setTopic('Programación')">👨‍💻 Programación</div>
-  <div class="topic-chip" onclick="setTopic('Hardware y componentes')">⚙️ Hardware</div>
-  <div class="topic-chip" onclick="setTopic('Seguridad informática')">🔐 Seguridad</div>
-  <div class="topic-chip" onclick="setTopic('Últimas noticias de tecnología')">📰 Noticias</div>
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('chat')" id="tab-chat">💬 CHAT IA</div>
+  <div class="tab" onclick="switchTab('diag')" id="tab-diag">🔍 SÍNTOMAS</div>
+  <div class="tab" onclick="switchTab('comp')" id="tab-comp">⚡ COMPONENTES</div>
+  <div class="tab" onclick="switchTab('hist')" id="tab-hist">📋 HISTORIAL</div>
 </div>
 
-<div class="news-bar">
-  <div class="news-label">// LIVE</div>
-  <div class="news-track">
-    <span class="news-item">WiFi 7 llega a routers de consumo</span>
-    <span class="news-item">Python 3.14 mejora rendimiento 40%</span>
-    <span class="news-item">NVIDIA RTX 5090 rompe records</span>
-    <span class="news-item">USB4 v2.0 alcanza 80 Gbps</span>
-    <span class="news-item">Apple M4 Pro supera expectativas</span>
-    <span class="news-item">Linux Kernel 6.12 con RISC-V mejorado</span>
-    <span class="news-item">WiFi 7 llega a routers de consumo</span>
-    <span class="news-item">Python 3.14 mejora rendimiento 40%</span>
-    <span class="news-item">NVIDIA RTX 5090 rompe records</span>
-    <span class="news-item">USB4 v2.0 alcanza 80 Gbps</span>
-    <span class="news-item">Apple M4 Pro supera expectativas</span>
-    <span class="news-item">Linux Kernel 6.12 con RISC-V mejorado</span>
+<!-- CHAT -->
+<div class="panel active" id="panel-chat">
+  <div class="chat-messages" id="chatMessages">
+    <div class="welcome" id="welcome">
+      <span class="welcome-icon">🔧</span>
+      <h2>SISTEMA ACTIVO</h2>
+      <p>Diagnóstico de hardware, software y placas. Enviá fotos de placas para análisis visual con IA.</p>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="quickAsk('Mi notebook no enciende. Iniciá un diagnóstico guiado paso a paso.')">
+          <span class="qi">🔴</span><div><strong>No enciende</strong><span>Diagnóstico guiado</span></div>
+        </div>
+        <div class="quick-card" onclick="quickAsk('Pantalla negra al encender, enciende pero no da imagen. ¿Qué puede ser?')">
+          <span class="qi">⬛</span><div><strong>Pantalla negra</strong><span>Causas y solución</span></div>
+        </div>
+        <div class="quick-card" onclick="quickAsk('¿Cuáles son los voltajes normales de una fuente ATX y en qué puntos medir con el multímetro?')">
+          <span class="qi">⚡</span><div><strong>Voltajes ATX</strong><span>Puntos de medición</span></div>
+        </div>
+        <div class="quick-card" onclick="quickAsk('¿Cómo identifico un capacitor dañado en una placa madre? Visual y con multímetro.')">
+          <span class="qi">🔍</span><div><strong>Capacitor dañado</strong><span>Diagnóstico visual</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="input-area">
+    <div class="input-tools">
+      <button class="tool-btn" onclick="triggerPhoto()">📸 Foto de placa</button>
+      <button class="tool-btn orange" onclick="startDiagMode()">🔍 Diagnóstico guiado</button>
+      <button class="tool-btn" onclick="askDatasheet()">📄 Buscar datasheet</button>
+      <button class="tool-btn" onclick="askCircuit()">🔌 Circuito/Voltajes</button>
+    </div>
+    <div id="imagePreviewBar">
+      <img id="imageThumb" src="" alt=""/>
+      <span id="imageFileName">imagen.jpg</span>
+      <button id="removeImg" onclick="removeImage()">✕</button>
+    </div>
+    <div class="input-wrap">
+      <textarea id="userInput" placeholder="Consultá sobre fallas, componentes, soldadura o adjuntá foto..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" onchange="handleImageUpload(event)"/>
   </div>
 </div>
 
-<div class="chat-container" id="chatContainer">
-  <div class="welcome" id="welcome">
-    <span class="welcome-icon">🤖</span>
-    <h2>Hola, soy TechBot Pro</h2>
-    <p>Tu agente IA de tecnología. Preguntame sobre reparaciones, redes, programación y más.</p>
-    <div class="quick-grid">
-      <div class="quick-card" onclick="quickAsk('Mi PC no enciende, ¿qué puede ser?')">
-        <span class="icon">🔌</span>
-        <div><strong>PC no enciende</strong><span>Diagnóstico paso a paso</span></div>
-      </div>
-      <div class="quick-card" onclick="quickAsk('¿Cómo configuro una red WiFi segura?')">
-        <span class="icon">📡</span>
-        <div><strong>WiFi seguro</strong><span>Config y buenas prácticas</span></div>
-      </div>
-      <div class="quick-card" onclick="quickAsk('¿Cuáles son las últimas noticias de tecnología?')">
-        <span class="icon">📰</span>
-        <div><strong>Noticias tech</strong><span>Lo más reciente</span></div>
-      </div>
-      <div class="quick-card" onclick="quickAsk('¿Qué laptop me recomendás para programar?')">
-        <span class="icon">💡</span>
-        <div><strong>Asesoramiento</strong><span>Equipos y compras</span></div>
-      </div>
+<!-- SÍNTOMAS -->
+<div class="panel" id="panel-diag">
+  <div class="diag-panel">
+    <div class="section-title">// SELECCIONÁ EL SÍNTOMA PRINCIPAL</div>
+    <div class="symptom-grid">
+      <div class="symptom-card" onclick="startSymptom('no enciende, sin señal de vida')"><span class="si">🔴</span><p>No enciende</p><span>Sin señal de vida</span></div>
+      <div class="symptom-card" onclick="startSymptom('enciende pero pantalla negra, no da imagen')"><span class="si">⬛</span><p>Pantalla negra</p><span>Sin imagen</span></div>
+      <div class="symptom-card" onclick="startSymptom('se apaga solo o se reinicia inesperadamente')"><span class="si">🔁</span><p>Se apaga/reinicia</p><span>Inestabilidad</span></div>
+      <div class="symptom-card" onclick="startSymptom('sobrecalentamiento excesivo')"><span class="si">🌡️</span><p>Sobrecalienta</p><span>Temperatura alta</span></div>
+      <div class="symptom-card" onclick="startSymptom('no detecta disco duro o SSD')"><span class="si">💾</span><p>Sin disco</p><span>No detecta storage</span></div>
+      <div class="symptom-card" onclick="startSymptom('no carga la batería o no la detecta')"><span class="si">🔋</span><p>Batería</p><span>No carga</span></div>
+      <div class="symptom-card" onclick="startSymptom('pantalla con líneas, manchas o rota')"><span class="si">📱</span><p>Pantalla dañada</p><span>Líneas o manchas</span></div>
+      <div class="symptom-card" onclick="startSymptom('no hay red WiFi o ethernet')"><span class="si">📡</span><p>Sin red/WiFi</p><span>Sin conectividad</span></div>
+      <div class="symptom-card" onclick="startSymptom('beeps o sonidos extraños al encender')"><span class="si">🔊</span><p>Beeps/ruidos</p><span>Códigos de error</span></div>
+      <div class="symptom-card" onclick="startSymptom('Windows o Linux no inicia, falla de sistema operativo')"><span class="si">💻</span><p>Falla de SO</p><span>No inicia el sistema</span></div>
     </div>
   </div>
 </div>
 
-<div id="offlineToast">⚠️ Sin conexión — el agente necesita internet</div>
-
-<div class="input-area">
-  <div class="input-wrap">
-    <textarea id="userInput" placeholder="Preguntame sobre tech, reparaciones, redes..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-    <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+<!-- COMPONENTES -->
+<div class="panel" id="panel-comp">
+  <div class="comp-panel">
+    <div class="section-title">// IDENTIFICADOR DE COMPONENTES</div>
+    <input class="search-comp" id="compInput" placeholder="Ej: TPS51200, capacitor 470uF 16V, MOSFET..." onkeydown="if(event.key==='Enter')searchComponent()"/>
+    <button class="action-btn" onclick="searchComponent()">🔍 IDENTIFICAR COMPONENTE</button>
+    <div class="chip-row">
+      <span class="chip" onclick="setComp('Capacitor electrolítico dañado')">Capacitor</span>
+      <span class="chip" onclick="setComp('MOSFET de fuente de alimentación')">MOSFET</span>
+      <span class="chip" onclick="setComp('IC regulador de voltaje')">Regulador</span>
+      <span class="chip" onclick="setComp('BIOS chip SPI flash')">BIOS</span>
+      <span class="chip" onclick="setComp('EC Embedded Controller notebook')">EC Controller</span>
+      <span class="chip" onclick="setComp('Puente H motor driver')">Puente H</span>
+      <span class="chip" onclick="setComp('Fusible SMD')">Fusible</span>
+      <span class="chip" onclick="setComp('Diodo Schottky')">Diodo</span>
+    </div>
+    <div class="comp-result" id="compResult"></div>
   </div>
-  <p class="input-hint">TechBot Pro PWA · Powered by Google Gemini · Gratis</p>
 </div>
 
+<!-- HISTORIAL -->
+<div class="panel" id="panel-hist">
+  <div class="history-panel">
+    <div class="section-title">// HISTORIAL DE REPARACIONES</div>
+    <div id="historyList"></div>
+    <button class="clear-btn" onclick="clearHistory()" id="clearBtn" style="display:none">🗑️ Limpiar historial</button>
+  </div>
+</div>
+
+<div id="offlineToast">⚠️ Sin conexión</div>
+
 <script>
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
-}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 
-let API_KEY = '';
+let API_KEY='',isLoading=false,conversationHistory=[];
+let currentImageBase64=null,currentImageMime=null;
+let repairHistory=[];
 
+try{repairHistory=JSON.parse(localStorage.getItem('techbot_history')||'[]')}catch(e){repairHistory=[]}
+
+// SETUP
 function saveKey(){
-  const val = document.getElementById('apiKeyInput').value.trim();
-  if(!val.startsWith('AIza')){
-    document.getElementById('setupError').style.display='block';
-    return;
-  }
-  API_KEY = val;
+  const val=document.getElementById('apiKeyInput').value.trim();
+  if(!val.startsWith('AIza')){document.getElementById('setupError').style.display='block';return}
+  API_KEY=val;
   document.getElementById('setupScreen').style.display='none';
+  renderHistory();
 }
-
 function resetKey(){
   API_KEY='';
   document.getElementById('apiKeyInput').value='';
@@ -262,120 +346,254 @@ function resetKey(){
   document.getElementById('setupScreen').style.display='flex';
 }
 
-// PWA Install
+// PWA
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault(); deferredPrompt=e;
-  document.getElementById('installBanner').classList.add('show');
-});
-async function installPWA(){
-  if(!deferredPrompt)return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt=null;
-  document.getElementById('installBanner').classList.remove('show');
-}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').classList.add('show')});
+async function installPWA(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBanner').classList.remove('show')}
 function dismissBanner(){document.getElementById('installBanner').classList.remove('show')}
 
-// Online status
+// ONLINE
 function updateOnlineStatus(){
-  const dot=document.querySelector('.status-dot');
-  const txt=document.getElementById('statusText');
-  if(navigator.onLine){dot.style.background='#22c55e';txt.textContent='EN LÍNEA';document.getElementById('offlineToast').classList.remove('show')}
-  else{dot.style.background='#ef4444';txt.textContent='SIN RED';document.getElementById('offlineToast').classList.add('show')}
+  const dot=document.querySelector('.status-dot'),txt=document.getElementById('statusText');
+  if(navigator.onLine){dot.style.background='#00ff88';txt.textContent='ONLINE';document.getElementById('offlineToast').classList.remove('show')}
+  else{dot.style.background='#ff4757';txt.textContent='OFFLINE';document.getElementById('offlineToast').classList.add('show')}
 }
 window.addEventListener('online',updateOnlineStatus);
 window.addEventListener('offline',updateOnlineStatus);
 
-const SYSTEM_PROMPT=`Eres TechBot Pro, un agente de IA especializado en tecnología. Ayudás con:
-🖥️ Reparación de PC y notebook: diagnóstico de hardware, software, drivers, virus, optimización.
-🌐 Redes e instalaciones: routers, switches, WiFi, cableado, seguridad, VPN.
-💡 Asesoramiento: recomendación de equipos, comparativas, mantenimiento, upgrades.
-👨‍💻 Programación: tendencias, lenguajes, frameworks, herramientas de desarrollo.
-📰 Noticias tech: últimos lanzamientos, actualizaciones, tendencias en IA.
-Respondé siempre en español, con emojis, pasos numerados para problemas técnicos y formato de código cuando corresponda.`;
-
-let isLoading=false;
-let conversationHistory=[];
-
-function formatText(text){
-  text=text.replace(/```(\w+)?\n?([\s\S]*?)```/g,(_,l,c)=>`<pre>${c.trim()}</pre>`);
-  text=text.replace(/`([^`]+)`/g,'<code>$1</code>');
-  text=text.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
-  text=text.replace(/\*(.+?)\*/g,'<em>$1</em>');
-  text=text.replace(/^#{1,3} (.+)$/gm,'<strong style="color:var(--accent)">$1</strong>');
-  text=text.replace(/\n/g,'<br>');
-  return text;
+// TABS
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
 }
 
-function addMessage(role,text,isTyping=false){
-  const container=document.getElementById('chatContainer');
-  const welcome=document.getElementById('welcome');
-  if(welcome)welcome.remove();
-  const div=document.createElement('div');
-  div.className=`message ${role}`;
-  if(isTyping)div.id='typing-msg';
-  const content=isTyping?`<div class="typing-bubble"><span></span><span></span><span></span></div>`:formatText(text);
-  div.innerHTML=`<div class="avatar ${role==='bot'?'bot':'user'}">${role==='bot'?'🤖':'👤'}</div><div class="bubble">${content}</div>`;
-  container.appendChild(div);
-  container.scrollTop=container.scrollHeight;
+// IMAGE
+function triggerPhoto(){document.getElementById('fileInput').click()}
+function handleImageUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    currentImageBase64=ev.target.result.split(',')[1];
+    currentImageMime=file.type;
+    document.getElementById('imageThumb').src=ev.target.result;
+    document.getElementById('imageFileName').textContent=file.name;
+    document.getElementById('imagePreviewBar').style.display='flex';
+    document.getElementById('userInput').placeholder='Describí qué querés analizar de esta placa...';
+  };
+  reader.readAsDataURL(file);
+}
+function removeImage(){
+  currentImageBase64=null;currentImageMime=null;
+  document.getElementById('imagePreviewBar').style.display='none';
+  document.getElementById('fileInput').value='';
+  document.getElementById('userInput').placeholder='Consultá sobre fallas, componentes, soldadura o adjuntá foto...';
 }
 
-function removeTyping(){const t=document.getElementById('typing-msg');if(t)t.remove()}
+// SYSTEM PROMPT
+const SYSTEM_PROMPT=`Eres TechBot Pro v2, asistente de diagnóstico y reparación de hardware profesional. El usuario es técnico con experiencia en soldadura, desarma y arma notebooks, tablets y PCs de escritorio.
 
-async function callAPI(userMessage){
-  conversationHistory.push({role:'user',content:userMessage});
+CAPACIDADES:
+🔧 DIAGNÓSTICO GUIADO: Hacés preguntas específicas para identificar fallas. Empezás por síntomas básicos y vas al componente exacto responsable.
+
+⚡ CIRCUITOS Y VOLTAJES: Describís circuitos de alimentación, voltajes esperados (3.3V, 5V, 12V, VCORE, VSUS, etc), secuencias de arranque, puntos de prueba (TP) donde medir con multímetro u osciloscopio.
+
+📸 ANÁLISIS DE PLACAS: Cuando analizás fotos de placas, identificás: componentes visibles, daños físicos (capacitores hinchados, quemados, corrosión), zonas de alimentación, reguladores, conectores.
+
+🔍 IDENTIFICACIÓN DE COMPONENTES: Para cualquier componente das:
+- Función exacta en el circuito
+- Si es VITAL o secundario
+- Voltajes que maneja
+- Cómo verificar con multímetro
+- Cómo cambiarlo (técnica de soldadura)
+- Componentes equivalentes
+
+📄 DATASHEETS: Buscás información técnica real: pinout, voltajes, corrientes máximas, equivalentes.
+
+🛠️ SOLDADURA: Indicás técnica (SMD, through-hole, BGA), temperatura de soldador, herramientas, precauciones ESD.
+
+Respondé en español, con datos técnicos precisos y emojis para organizar. Para imágenes, describí todo en detalle técnico.`;
+
+// API
+async function callAPI(userMessage,imgBase64,imgMime){
+  const parts=[];
+  if(imgBase64){
+    parts.push({inlineData:{mimeType:imgMime,data:imgBase64}});
+    parts.push({text:userMessage||'Analizá esta placa en detalle: identificá componentes, posibles daños, circuitos de alimentación y voltajes esperados.'});
+  }else{
+    parts.push({text:userMessage});
+  }
+  conversationHistory.push({role:'user',parts});
   const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({
       system_instruction:{parts:[{text:SYSTEM_PROMPT}]},
-      contents: conversationHistory.map(m=>({
-        role: m.role==='assistant'?'model':'user',
-        parts:[{text:m.content}]
-      }))
+      contents:conversationHistory,
+      generationConfig:{temperature:0.7,maxOutputTokens:2048}
     })
   });
   const data=await res.json();
   if(data.error)throw new Error(data.error.message);
-  const reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'No pude procesar la consulta. Intentá de nuevo.';
-  conversationHistory.push({role:'assistant',content:reply});
+  const reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'No pude procesar.';
+  conversationHistory.push({role:'model',parts:[{text:reply}]});
   return reply;
 }
 
+// FORMAT
+function formatText(t){
+  t=t.replace(/```(\w+)?\n?([\s\S]*?)```/g,(_,l,c)=>`<pre>${c.trim()}</pre>`);
+  t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
+  t=t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/\*(.+?)\*/g,'<em>$1</em>');
+  t=t.replace(/^#{1,3} (.+)$/gm,'<strong style="color:var(--accent)">$1</strong>');
+  t=t.replace(/\n/g,'<br>');
+  return t;
+}
+
+function addMessage(role,text,isTyping=false,imgSrc=null){
+  const c=document.getElementById('chatMessages');
+  const w=document.getElementById('welcome');if(w)w.remove();
+  const div=document.createElement('div');
+  div.className=`message ${role}`;
+  if(isTyping)div.id='typing-msg';
+  const img=imgSrc?`<img src="${imgSrc}" class="img-preview-msg" alt="placa"/>`:''
+  const content=isTyping?`<div class="typing-bubble"><span></span><span></span><span></span></div>`:img+formatText(text);
+  div.innerHTML=`<div class="avatar ${role==='bot'?'bot':'user'}">${role==='bot'?'🔧':'👤'}</div><div class="bubble">${content}</div>`;
+  c.appendChild(div);c.scrollTop=c.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typing-msg');if(t)t.remove()}
+
+// HISTORY
+function saveToHistory(q,a){
+  const type=q.toLowerCase().includes('red')||q.toLowerCase().includes('wifi')?'red':
+    q.toLowerCase().includes('software')||q.toLowerCase().includes('windows')||q.toLowerCase().includes('linux')?'sw':'hw';
+  const item={
+    id:Date.now(),
+    date:new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    title:q.substring(0,60)+(q.length>60?'...':''),
+    preview:a.replace(/<[^>]+>/g,'').replace(/\n/g,' ').substring(0,100)+'...',
+    type,question:q,answer:a
+  };
+  repairHistory.unshift(item);
+  if(repairHistory.length>50)repairHistory.pop();
+  try{localStorage.setItem('techbot_history',JSON.stringify(repairHistory))}catch(e){}
+  renderHistory();
+}
+
+function renderHistory(){
+  const list=document.getElementById('historyList');
+  const btn=document.getElementById('clearBtn');
+  if(!repairHistory.length){
+    list.innerHTML='<div class="history-empty">📋 No hay reparaciones guardadas.<br>Cada consulta se guarda automáticamente.</div>';
+    btn.style.display='none';return;
+  }
+  btn.style.display='block';
+  list.innerHTML=repairHistory.map(item=>`
+    <div class="history-item" onclick="loadHistory(${item.id})">
+      <div class="hi-date">${item.date}</div>
+      <span class="hi-badge b-${item.type}">${item.type==='hw'?'HARDWARE':item.type==='sw'?'SOFTWARE':'RED'}</span>
+      <div class="hi-title">${item.title}</div>
+      <div class="hi-prev">${item.preview}</div>
+    </div>
+  `).join('');
+}
+
+function loadHistory(id){
+  const item=repairHistory.find(h=>h.id===id);if(!item)return;
+  switchTab('chat');
+  conversationHistory=[];
+  document.getElementById('chatMessages').innerHTML='';
+  addMessage('user',item.question);
+  addMessage('bot',item.answer);
+}
+
+function clearHistory(){
+  if(!confirm('¿Borrar todo el historial?'))return;
+  repairHistory=[];
+  try{localStorage.removeItem('techbot_history')}catch(e){}
+  renderHistory();
+}
+
+// SEND
 async function sendMessage(customText){
   const input=document.getElementById('userInput');
   const text=customText||input.value.trim();
-  if(!text||isLoading)return;
+  const imgB64=currentImageBase64,imgMime=currentImageMime;
+  const imgSrc=imgB64?document.getElementById('imageThumb').src:null;
+  if(!text&&!imgB64||isLoading)return;
   if(!API_KEY){resetKey();return}
-  if(!navigator.onLine){
-    document.getElementById('offlineToast').classList.add('show');
-    setTimeout(()=>document.getElementById('offlineToast').classList.remove('show'),3000);
-    return;
-  }
+  if(!navigator.onLine){document.getElementById('offlineToast').classList.add('show');setTimeout(()=>document.getElementById('offlineToast').classList.remove('show'),3000);return}
   if(!customText)input.value='';
   input.style.height='auto';
-  isLoading=true;
-  document.getElementById('sendBtn').disabled=true;
-  addMessage('user',text);
+  if(imgB64)removeImage();
+  isLoading=true;document.getElementById('sendBtn').disabled=true;
+  switchTab('chat');
+  addMessage('user',text||'📸 Enviando imagen de placa...',false,imgSrc);
   addMessage('bot','',true);
   try{
-    const reply=await callAPI(text);
-    removeTyping();
-    addMessage('bot',reply);
+    const reply=await callAPI(text,imgB64,imgMime);
+    removeTyping();addMessage('bot',reply);
+    saveToHistory(text||'Análisis de imagen de placa',reply);
   }catch(err){
-    removeTyping();
-    addMessage('bot',`⚠️ Error: ${err.message||'No se pudo conectar. Verificá tu API Key en 🔑'}`);
+    removeTyping();addMessage('bot',`⚠️ Error: ${err.message||'No se pudo conectar.'}`);
   }
-  isLoading=false;
-  document.getElementById('sendBtn').disabled=false;
-  input.focus();
+  isLoading=false;document.getElementById('sendBtn').disabled=false;input.focus();
 }
 
-function quickAsk(text){sendMessage(text)}
-function setTopic(topic){document.getElementById('userInput').value=topic+': ';document.getElementById('userInput').focus()}
+function quickAsk(t){sendMessage(t)}
+function startSymptom(s){
+  switchTab('chat');
+  sendMessage(`Síntoma: ${s}. Iniciá un diagnóstico guiado paso a paso. Haceme preguntas para identificar exactamente la falla. Incluí qué medir con multímetro y en qué puntos de la placa.`);
+}
+function startDiagMode(){document.getElementById('userInput').value='Iniciá diagnóstico guiado. Preguntame los síntomas y ayudame a encontrar la falla.';document.getElementById('userInput').focus()}
+function askDatasheet(){const c=prompt('¿Código o nombre del componente?');if(c)sendMessage(`Buscá el datasheet del componente ${c}. Dame: función, pinout, voltajes de operación, corriente máxima, equivalentes y cómo verificar si está dañado.`)}
+function askCircuit(){sendMessage('Explicame los principales circuitos de voltaje de una placa madre/notebook: carriles de alimentación, voltajes esperados, secuencia de arranque y dónde medir con multímetro.')}
+function setComp(v){document.getElementById('compInput').value=v}
+
+// COMPONENT SEARCH
+async function searchComponent(){
+  const comp=document.getElementById('compInput').value.trim();
+  if(!comp)return;
+  if(!API_KEY){resetKey();return}
+  const result=document.getElementById('compResult');
+  result.className='comp-result show';
+  result.innerHTML='<p style="color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:11px">⏳ Identificando componente...</p>';
+  try{
+    const prompt=`Información técnica del componente electrónico: "${comp}". Respondé SOLO este JSON sin texto extra:
+{"nombre":"nombre completo","funcion":"función en el circuito en 2-3 oraciones","vital":true,"voltajes":"voltajes que maneja","verificar":"cómo verificar si está dañado con multímetro","soldadura":"técnica de soldadura recomendada y temperatura","equivalentes":"componentes equivalentes"}`;
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.2,maxOutputTokens:600}})
+    });
+    const data=await res.json();
+    if(data.error)throw new Error(data.error.message);
+    const raw=(data.candidates?.[0]?.content?.parts?.[0]?.text||'{}').replace(/```json|```/g,'').trim();
+    const info=JSON.parse(raw);
+    result.innerHTML=`
+      <h3>🔩 ${info.nombre||comp}</h3>
+      <div class="tag-row">
+        <span class="ctag ${info.vital?'tag-vital':'tag-sec'}">${info.vital?'⚠️ VITAL PARA FUNCIONAR':'✅ COMPONENTE SECUNDARIO'}</span>
+        ${info.voltajes?`<span class="ctag tag-v">⚡ ${info.voltajes}</span>`:''}
+      </div>
+      <p><strong>Función:</strong> ${info.funcion||'—'}</p>
+      <p><strong>Cómo verificar si está dañado:</strong> ${info.verificar||'—'}</p>
+      <p><strong>Soldadura:</strong> ${info.soldadura||'—'}</p>
+      ${info.equivalentes?`<p><strong>Equivalentes:</strong> ${info.equivalentes}</p>`:''}
+      <button class="action-btn" style="font-size:12px;padding:8px;margin-top:8px" onclick="sendMessage('Dame análisis completo, datasheet y guía de reparación para: ${comp.replace(/'/g,'\\'')}')">
+        💬 Análisis completo en chat
+      </button>`;
+    saveToHistory(`Componente: ${comp}`,`Función: ${info.funcion} | Vital: ${info.vital?'SÍ':'NO'}`);
+  }catch(err){
+    result.innerHTML=`<p style="color:var(--danger)">⚠️ Error: ${err.message}</p>`;
+  }
+}
+
 function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}}
-function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px'}
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,90)+'px'}
+
+renderHistory();
 </script>
 </body>
 </html>
