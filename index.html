@@ -9,23 +9,14 @@
 <meta name="apple-mobile-web-app-title" content="TechBot Pro">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192x192.png">
-<title>TechBot Pro v2 — Diagnóstico Profesional</title>
+<title>TechBot Pro v2</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#050810;--surface:#080d14;--panel:#0c1220;--border:#162030;
-  --accent:#00ff88;--accent2:#ff6b35;--accent3:#00d4ff;--accent4:#ffd700;
-  --text:#d4e8ff;--muted:#4a6080;--danger:#ff4757;
-  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
-}
+:root{--bg:#050810;--surface:#080d14;--panel:#0c1220;--border:#162030;--accent:#00ff88;--accent2:#ff6b35;--accent3:#00d4ff;--accent4:#ffd700;--text:#d4e8ff;--muted:#4a6080;--danger:#ff4757;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:-webkit-fill-available;overflow:hidden}
 body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
 body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.02) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;z-index:0}
-body::after{content:'';position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scan 5s linear infinite;pointer-events:none;z-index:1;opacity:0.3}
-@keyframes scan{0%{top:-2px}100%{top:100%}}
-
-/* SETUP */
 #setupScreen{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
 .setup-card{background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:28px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(0,255,136,0.1)}
 .setup-icon{font-size:48px;display:block;margin-bottom:14px;animation:float 3s ease-in-out infinite}
@@ -35,15 +26,13 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:2px;background
 .setup-steps{text-align:left;background:var(--surface);border-radius:10px;padding:12px 14px;margin-bottom:16px;border:1px solid var(--border)}
 .setup-steps p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);line-height:2.2}
 .setup-steps a{color:var(--accent);text-decoration:none}
-.setup-steps strong{color:var(--accent3)}
+.setup-steps b{color:var(--accent3)}
 .key-input{width:100%;padding:11px 13px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;margin-bottom:10px;transition:border-color 0.3s}
 .key-input:focus{border-color:var(--accent)}
 .key-input::placeholder{color:var(--muted)}
-.setup-btn{width:100%;padding:12px;border-radius:8px;background:linear-gradient(135deg,#00aa55,var(--accent));border:none;color:#050810;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:1px}
-.setup-btn:active{transform:scale(0.97)}
+.setup-btn{width:100%;padding:13px;border-radius:8px;background:linear-gradient(135deg,#00aa55,var(--accent));border:none;color:#050810;font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:1px}
+.setup-btn:hover{opacity:0.9}
 .setup-error{color:var(--danger);font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:8px;display:none}
-
-/* HEADER */
 header{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + var(--safe-top)) 14px 10px;background:linear-gradient(135deg,#060c18,#08111f);border-bottom:1px solid var(--border);flex-shrink:0}
 .logo{display:flex;align-items:center;gap:10px}
 .logo-icon{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#005530,var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px rgba(0,255,136,0.4);animation:glow 3s ease-in-out infinite}
@@ -55,24 +44,16 @@ header{position:relative;z-index:10;display:flex;align-items:center;justify-cont
 .status-dot{width:6px;height:6px;border-radius:50%;background:#00ff88;animation:blink 2s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
 .icon-btn{background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:4px 8px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace}
-
-/* TABS */
 .tabs{position:relative;z-index:9;display:flex;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
 .tab{flex:1;padding:9px 4px;text-align:center;font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;letter-spacing:0.3px}
 .tab.active{color:var(--accent);border-bottom-color:var(--accent);background:rgba(0,255,136,0.04)}
-
-/* PANELS */
 .panel{display:none;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .panel.active{display:flex;flex-direction:column}
 .panel::-webkit-scrollbar{width:3px}
 .panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-
-/* CHAT */
-.chat-messages{flex:1;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.chat-messages{flex:1;padding:12px;overflow-y:auto;scroll-behavior:smooth}
 .chat-messages::-webkit-scrollbar{width:3px}
 .chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-
-/* WELCOME */
 .welcome{text-align:center;padding:16px 10px;animation:fadeUp 0.5s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .welcome-icon{font-size:42px;display:block;margin-bottom:10px;filter:drop-shadow(0 0 14px rgba(0,255,136,0.5));animation:float 3s ease-in-out infinite}
@@ -84,8 +65,6 @@ header{position:relative;z-index:10;display:flex;align-items:center;justify-cont
 .quick-card .qi{font-size:18px}
 .quick-card strong{display:block;font-size:11px;font-weight:700;color:var(--text);margin-bottom:1px}
 .quick-card span{font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace}
-
-/* MESSAGES */
 .message{display:flex;gap:8px;margin-bottom:12px;animation:fadeUp 0.3s ease}
 .message.user{flex-direction:row-reverse}
 .avatar{width:27px;height:27px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:2px}
@@ -99,14 +78,10 @@ header{position:relative;z-index:10;display:flex;align-items:center;justify-cont
 .bubble strong{color:var(--accent3);font-weight:700}
 .bubble em{color:var(--accent4);font-style:normal;font-weight:600}
 .img-preview-msg{max-width:180px;border-radius:8px;border:1px solid var(--accent);margin-bottom:5px;display:block}
-
-/* TYPING */
 .typing-bubble{display:flex;align-items:center;gap:4px;padding:10px 13px}
 .typing-bubble span{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;animation:bounce 1.2s ease infinite;opacity:0.7}
 .typing-bubble span:nth-child(2){animation-delay:0.15s}.typing-bubble span:nth-child(3){animation-delay:0.3s}
 @keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:0.5}40%{transform:translateY(-7px);opacity:1}}
-
-/* INPUT */
 .input-area{position:relative;z-index:10;padding:8px 12px calc(8px + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
 .input-tools{display:flex;gap:5px;margin-bottom:7px;overflow-x:auto;scrollbar-width:none}
 .input-tools::-webkit-scrollbar{display:none}
@@ -125,8 +100,6 @@ textarea::placeholder{color:var(--muted)}
 .send-btn:active:not(:disabled){transform:scale(0.9)}
 .send-btn:disabled{opacity:0.4;cursor:not-allowed}
 #fileInput{display:none}
-
-/* DIAGNÓSTICO */
 .diag-panel{padding:12px}
 .section-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:1.5px;margin-bottom:10px}
 .symptom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
@@ -135,8 +108,6 @@ textarea::placeholder{color:var(--muted)}
 .symptom-card .si{font-size:24px;display:block;margin-bottom:4px}
 .symptom-card p{font-size:12px;font-weight:600;color:var(--text)}
 .symptom-card span{font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace}
-
-/* COMPONENTES */
 .comp-panel{padding:12px;display:flex;flex-direction:column;gap:9px}
 .search-comp{width:100%;padding:10px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;transition:border-color 0.3s}
 .search-comp:focus{border-color:var(--accent)}
@@ -155,8 +126,6 @@ textarea::placeholder{color:var(--muted)}
 .tag-v{background:rgba(0,212,255,0.1);color:var(--accent3);border:1px solid rgba(0,212,255,0.3)}
 .comp-result p{font-size:12px;color:#b8dfc8;line-height:1.6;margin-bottom:6px}
 .comp-result p strong{color:var(--accent3)}
-
-/* HISTORIAL */
 .history-panel{padding:12px;display:flex;flex-direction:column;gap:7px}
 .history-empty{text-align:center;padding:36px 20px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;line-height:2}
 .history-item{padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:var(--panel);cursor:pointer;transition:all 0.2s}
@@ -169,12 +138,8 @@ textarea::placeholder{color:var(--muted)}
 .b-sw{background:rgba(0,212,255,0.12);color:var(--accent3);border:1px solid rgba(0,212,255,0.25)}
 .b-red{background:rgba(0,255,136,0.08);color:var(--accent);border:1px solid rgba(0,255,136,0.25)}
 .clear-btn{padding:8px;border-radius:8px;border:1px solid rgba(255,71,87,0.3);background:none;color:var(--danger);font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;width:100%;margin-top:2px}
-
-/* OFFLINE */
 #offlineToast{display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1a0808;border:1px solid var(--danger);color:#ff8080;padding:6px 13px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:10px;z-index:100;white-space:nowrap}
-#offlineToast.show{display:block;animation:fadeUp 0.3s ease}
-
-/* INSTALL BANNER */
+#offlineToast.show{display:block}
 #installBanner{display:none;position:relative;z-index:9;background:rgba(0,255,136,0.04);border-bottom:1px solid rgba(0,255,136,0.15);padding:7px 13px;align-items:center;gap:7px;flex-shrink:0}
 #installBanner.show{display:flex}
 #installBanner p{flex:1;font-size:10px;color:var(--text);font-family:'JetBrains Mono',monospace}
@@ -193,11 +158,11 @@ textarea::placeholder{color:var(--muted)}
     <div class="setup-steps">
       <p><span style="color:var(--accent)">1.</span> Entrá a <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></p>
       <p><span style="color:var(--accent)">2.</span> Iniciá sesión con Gmail</p>
-      <p><span style="color:var(--accent)">3.</span> Clic en <strong>Get API Key → Create API Key</strong></p>
+      <p><span style="color:var(--accent)">3.</span> Clic en <b>Get API Key → Create API Key</b></p>
       <p><span style="color:var(--accent)">4.</span> Copiá la clave y pegala abajo</p>
     </div>
-    <input class="key-input" id="apiKeyInput" type="password" placeholder="AIza..."/>
-    <button class="setup-btn" onclick="saveKey()">⚡ ACTIVAR SISTEMA</button>
+    <input class="key-input" id="apiKeyInput" type="text" placeholder="Pegá tu API Key aquí..."/>
+    <button class="setup-btn" id="activateBtn">⚡ ACTIVAR SISTEMA</button>
     <p class="setup-error" id="setupError">⚠️ Ingresá una clave válida</p>
   </div>
 </div>
@@ -212,386 +177,398 @@ textarea::placeholder{color:var(--muted)}
   </div>
   <div class="hdr-right">
     <div class="status-badge"><div class="status-dot"></div><span id="statusText">ONLINE</span></div>
-    <button class="icon-btn" onclick="resetKey()">🔑</button>
+    <button class="icon-btn" id="resetKeyBtn">🔑 KEY</button>
   </div>
 </header>
 
 <div id="installBanner">
   <p>📲 <span>Instalá TechBot Pro v2</span> como app</p>
-  <button class="install-btn" onclick="installPWA()">Instalar</button>
-  <button class="dismiss-btn" onclick="dismissBanner()">✕</button>
+  <button class="install-btn" id="installBtn">Instalar</button>
+  <button class="dismiss-btn" id="dismissBtn">✕</button>
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="switchTab('chat')" id="tab-chat">💬 CHAT IA</div>
-  <div class="tab" onclick="switchTab('diag')" id="tab-diag">🔍 SÍNTOMAS</div>
-  <div class="tab" onclick="switchTab('comp')" id="tab-comp">⚡ COMPONENTES</div>
-  <div class="tab" onclick="switchTab('hist')" id="tab-hist">📋 HISTORIAL</div>
+  <div class="tab active" id="tab-chat">💬 CHAT IA</div>
+  <div class="tab" id="tab-diag">🔍 SÍNTOMAS</div>
+  <div class="tab" id="tab-comp">⚡ COMPONENTES</div>
+  <div class="tab" id="tab-hist">📋 HISTORIAL</div>
 </div>
 
-<!-- CHAT -->
 <div class="panel active" id="panel-chat">
   <div class="chat-messages" id="chatMessages">
     <div class="welcome" id="welcome">
       <span class="welcome-icon">🔧</span>
       <h2>SISTEMA ACTIVO</h2>
-      <p>Diagnóstico de hardware, software y placas. Enviá fotos de placas para análisis visual con IA.</p>
+      <p>Diagnóstico de hardware, software y placas. Enviá fotos de placas para análisis con IA.</p>
       <div class="quick-grid">
-        <div class="quick-card" onclick="quickAsk('Mi notebook no enciende. Iniciá un diagnóstico guiado paso a paso.')">
-          <span class="qi">🔴</span><div><strong>No enciende</strong><span>Diagnóstico guiado</span></div>
-        </div>
-        <div class="quick-card" onclick="quickAsk('Pantalla negra al encender, enciende pero no da imagen. ¿Qué puede ser?')">
-          <span class="qi">⬛</span><div><strong>Pantalla negra</strong><span>Causas y solución</span></div>
-        </div>
-        <div class="quick-card" onclick="quickAsk('¿Cuáles son los voltajes normales de una fuente ATX y en qué puntos medir con el multímetro?')">
-          <span class="qi">⚡</span><div><strong>Voltajes ATX</strong><span>Puntos de medición</span></div>
-        </div>
-        <div class="quick-card" onclick="quickAsk('¿Cómo identifico un capacitor dañado en una placa madre? Visual y con multímetro.')">
-          <span class="qi">🔍</span><div><strong>Capacitor dañado</strong><span>Diagnóstico visual</span></div>
-        </div>
+        <div class="quick-card" data-msg="Mi notebook no enciende. Iniciá un diagnóstico guiado paso a paso."><span class="qi">🔴</span><div><strong>No enciende</strong><span>Diagnóstico guiado</span></div></div>
+        <div class="quick-card" data-msg="Pantalla negra al encender, no da imagen. Qué puede ser?"><span class="qi">⬛</span><div><strong>Pantalla negra</strong><span>Causas y solución</span></div></div>
+        <div class="quick-card" data-msg="Cuáles son los voltajes normales de una fuente ATX y en qué puntos medir con el multímetro?"><span class="qi">⚡</span><div><strong>Voltajes ATX</strong><span>Puntos de medición</span></div></div>
+        <div class="quick-card" data-msg="Cómo identifico un capacitor dañado en una placa madre? Visual y con multímetro."><span class="qi">🔍</span><div><strong>Capacitor dañado</strong><span>Diagnóstico visual</span></div></div>
       </div>
     </div>
   </div>
   <div class="input-area">
     <div class="input-tools">
-      <button class="tool-btn" onclick="triggerPhoto()">📸 Foto de placa</button>
-      <button class="tool-btn orange" onclick="startDiagMode()">🔍 Diagnóstico guiado</button>
-      <button class="tool-btn" onclick="askDatasheet()">📄 Buscar datasheet</button>
-      <button class="tool-btn" onclick="askCircuit()">🔌 Circuito/Voltajes</button>
+      <button class="tool-btn" id="photoBtn">📸 Foto de placa</button>
+      <button class="tool-btn orange" id="diagBtn">🔍 Diagnóstico guiado</button>
+      <button class="tool-btn" id="datasheetBtn">📄 Buscar datasheet</button>
+      <button class="tool-btn" id="circuitBtn">🔌 Circuito/Voltajes</button>
     </div>
     <div id="imagePreviewBar">
       <img id="imageThumb" src="" alt=""/>
       <span id="imageFileName">imagen.jpg</span>
-      <button id="removeImg" onclick="removeImage()">✕</button>
+      <button id="removeImg">✕</button>
     </div>
     <div class="input-wrap">
-      <textarea id="userInput" placeholder="Consultá sobre fallas, componentes, soldadura o adjuntá foto..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-      <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+      <textarea id="userInput" placeholder="Consultá sobre fallas, componentes, soldadura o adjuntá foto..." rows="1"></textarea>
+      <button class="send-btn" id="sendBtn">➤</button>
     </div>
-    <input type="file" id="fileInput" accept="image/*" onchange="handleImageUpload(event)"/>
+    <input type="file" id="fileInput" accept="image/*"/>
   </div>
 </div>
 
-<!-- SÍNTOMAS -->
 <div class="panel" id="panel-diag">
   <div class="diag-panel">
     <div class="section-title">// SELECCIONÁ EL SÍNTOMA PRINCIPAL</div>
     <div class="symptom-grid">
-      <div class="symptom-card" onclick="startSymptom('no enciende, sin señal de vida')"><span class="si">🔴</span><p>No enciende</p><span>Sin señal de vida</span></div>
-      <div class="symptom-card" onclick="startSymptom('enciende pero pantalla negra, no da imagen')"><span class="si">⬛</span><p>Pantalla negra</p><span>Sin imagen</span></div>
-      <div class="symptom-card" onclick="startSymptom('se apaga solo o se reinicia inesperadamente')"><span class="si">🔁</span><p>Se apaga/reinicia</p><span>Inestabilidad</span></div>
-      <div class="symptom-card" onclick="startSymptom('sobrecalentamiento excesivo')"><span class="si">🌡️</span><p>Sobrecalienta</p><span>Temperatura alta</span></div>
-      <div class="symptom-card" onclick="startSymptom('no detecta disco duro o SSD')"><span class="si">💾</span><p>Sin disco</p><span>No detecta storage</span></div>
-      <div class="symptom-card" onclick="startSymptom('no carga la batería o no la detecta')"><span class="si">🔋</span><p>Batería</p><span>No carga</span></div>
-      <div class="symptom-card" onclick="startSymptom('pantalla con líneas, manchas o rota')"><span class="si">📱</span><p>Pantalla dañada</p><span>Líneas o manchas</span></div>
-      <div class="symptom-card" onclick="startSymptom('no hay red WiFi o ethernet')"><span class="si">📡</span><p>Sin red/WiFi</p><span>Sin conectividad</span></div>
-      <div class="symptom-card" onclick="startSymptom('beeps o sonidos extraños al encender')"><span class="si">🔊</span><p>Beeps/ruidos</p><span>Códigos de error</span></div>
-      <div class="symptom-card" onclick="startSymptom('Windows o Linux no inicia, falla de sistema operativo')"><span class="si">💻</span><p>Falla de SO</p><span>No inicia el sistema</span></div>
+      <div class="symptom-card" data-symptom="no enciende, sin señal de vida"><span class="si">🔴</span><p>No enciende</p><span>Sin señal de vida</span></div>
+      <div class="symptom-card" data-symptom="enciende pero pantalla negra, no da imagen"><span class="si">⬛</span><p>Pantalla negra</p><span>Sin imagen</span></div>
+      <div class="symptom-card" data-symptom="se apaga solo o se reinicia inesperadamente"><span class="si">🔁</span><p>Se apaga/reinicia</p><span>Inestabilidad</span></div>
+      <div class="symptom-card" data-symptom="sobrecalentamiento excesivo"><span class="si">🌡️</span><p>Sobrecalienta</p><span>Temperatura alta</span></div>
+      <div class="symptom-card" data-symptom="no detecta disco duro o SSD"><span class="si">💾</span><p>Sin disco</p><span>No detecta storage</span></div>
+      <div class="symptom-card" data-symptom="no carga la batería o no la detecta"><span class="si">🔋</span><p>Batería</p><span>No carga</span></div>
+      <div class="symptom-card" data-symptom="pantalla con líneas, manchas o rota"><span class="si">📱</span><p>Pantalla dañada</p><span>Líneas o manchas</span></div>
+      <div class="symptom-card" data-symptom="no hay red WiFi o ethernet"><span class="si">📡</span><p>Sin red/WiFi</p><span>Sin conectividad</span></div>
+      <div class="symptom-card" data-symptom="beeps o sonidos extraños al encender"><span class="si">🔊</span><p>Beeps/ruidos</p><span>Códigos de error</span></div>
+      <div class="symptom-card" data-symptom="Windows o Linux no inicia, falla de sistema operativo"><span class="si">💻</span><p>Falla de SO</p><span>No inicia el sistema</span></div>
     </div>
   </div>
 </div>
 
-<!-- COMPONENTES -->
 <div class="panel" id="panel-comp">
   <div class="comp-panel">
     <div class="section-title">// IDENTIFICADOR DE COMPONENTES</div>
-    <input class="search-comp" id="compInput" placeholder="Ej: TPS51200, capacitor 470uF 16V, MOSFET..." onkeydown="if(event.key==='Enter')searchComponent()"/>
-    <button class="action-btn" onclick="searchComponent()">🔍 IDENTIFICAR COMPONENTE</button>
+    <input class="search-comp" id="compInput" placeholder="Ej: TPS51200, capacitor 470uF 16V, MOSFET..."/>
+    <button class="action-btn" id="searchCompBtn">🔍 IDENTIFICAR COMPONENTE</button>
     <div class="chip-row">
-      <span class="chip" onclick="setComp('Capacitor electrolítico dañado')">Capacitor</span>
-      <span class="chip" onclick="setComp('MOSFET de fuente de alimentación')">MOSFET</span>
-      <span class="chip" onclick="setComp('IC regulador de voltaje')">Regulador</span>
-      <span class="chip" onclick="setComp('BIOS chip SPI flash')">BIOS</span>
-      <span class="chip" onclick="setComp('EC Embedded Controller notebook')">EC Controller</span>
-      <span class="chip" onclick="setComp('Puente H motor driver')">Puente H</span>
-      <span class="chip" onclick="setComp('Fusible SMD')">Fusible</span>
-      <span class="chip" onclick="setComp('Diodo Schottky')">Diodo</span>
+      <span class="chip" data-comp="Capacitor electrolítico dañado">Capacitor</span>
+      <span class="chip" data-comp="MOSFET de fuente de alimentación">MOSFET</span>
+      <span class="chip" data-comp="IC regulador de voltaje">Regulador</span>
+      <span class="chip" data-comp="BIOS chip SPI flash">BIOS</span>
+      <span class="chip" data-comp="EC Embedded Controller notebook">EC Controller</span>
+      <span class="chip" data-comp="Fusible SMD">Fusible</span>
+      <span class="chip" data-comp="Diodo Schottky">Diodo</span>
     </div>
     <div class="comp-result" id="compResult"></div>
   </div>
 </div>
 
-<!-- HISTORIAL -->
 <div class="panel" id="panel-hist">
   <div class="history-panel">
     <div class="section-title">// HISTORIAL DE REPARACIONES</div>
     <div id="historyList"></div>
-    <button class="clear-btn" onclick="clearHistory()" id="clearBtn" style="display:none">🗑️ Limpiar historial</button>
+    <button class="clear-btn" id="clearBtn" style="display:none">🗑️ Limpiar historial</button>
   </div>
 </div>
 
 <div id="offlineToast">⚠️ Sin conexión</div>
 
 <script>
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
 
-let API_KEY='',isLoading=false,conversationHistory=[];
-let currentImageBase64=null,currentImageMime=null;
-let repairHistory=[];
+var API_KEY = '';
+var isLoading = false;
+var conversationHistory = [];
+var currentImageBase64 = null;
+var currentImageMime = null;
+var repairHistory = [];
 
-try{repairHistory=JSON.parse(localStorage.getItem('techbot_history')||'[]')}catch(e){repairHistory=[]}
+try { repairHistory = JSON.parse(localStorage.getItem('techbot_history') || '[]'); } catch(e) { repairHistory = []; }
 
-// SETUP
-function saveKey(){
-  const val=document.getElementById('apiKeyInput').value.trim();
-  if(!val||val.length<10){document.getElementById('setupError').style.display='block';return}
-  API_KEY=val;
-  document.getElementById('setupScreen').style.display='none';
+// ACTIVATE BUTTON - direct event listener, no onclick
+document.getElementById('activateBtn').addEventListener('click', function(){
+  var val = document.getElementById('apiKeyInput').value.trim();
+  if(!val || val.length < 10){
+    document.getElementById('setupError').style.display = 'block';
+    return;
+  }
+  API_KEY = val;
+  document.getElementById('setupScreen').style.display = 'none';
   renderHistory();
-}
-function resetKey(){
-  API_KEY='';
-  document.getElementById('apiKeyInput').value='';
-  document.getElementById('setupError').style.display='none';
-  document.getElementById('setupScreen').style.display='flex';
-}
+});
+
+document.getElementById('resetKeyBtn').addEventListener('click', function(){
+  API_KEY = '';
+  document.getElementById('apiKeyInput').value = '';
+  document.getElementById('setupError').style.display = 'none';
+  document.getElementById('setupScreen').style.display = 'flex';
+});
 
 // PWA
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').classList.add('show')});
-async function installPWA(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBanner').classList.remove('show')}
-function dismissBanner(){document.getElementById('installBanner').classList.remove('show')}
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+document.getElementById('installBtn').addEventListener('click', function(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt = null; document.getElementById('installBanner').classList.remove('show'); });
+});
+document.getElementById('dismissBtn').addEventListener('click', function(){ document.getElementById('installBanner').classList.remove('show'); });
 
-// ONLINE
+// ONLINE STATUS
 function updateOnlineStatus(){
-  const dot=document.querySelector('.status-dot'),txt=document.getElementById('statusText');
-  if(navigator.onLine){dot.style.background='#00ff88';txt.textContent='ONLINE';document.getElementById('offlineToast').classList.remove('show')}
-  else{dot.style.background='#ff4757';txt.textContent='OFFLINE';document.getElementById('offlineToast').classList.add('show')}
+  var dot = document.querySelector('.status-dot'), txt = document.getElementById('statusText');
+  if(navigator.onLine){ dot.style.background='#00ff88'; txt.textContent='ONLINE'; document.getElementById('offlineToast').classList.remove('show'); }
+  else { dot.style.background='#ff4757'; txt.textContent='OFFLINE'; document.getElementById('offlineToast').classList.add('show'); }
 }
-window.addEventListener('online',updateOnlineStatus);
-window.addEventListener('offline',updateOnlineStatus);
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
 
 // TABS
 function switchTab(name){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
   document.getElementById('tab-'+name).classList.add('active');
   document.getElementById('panel-'+name).classList.add('active');
 }
+document.getElementById('tab-chat').addEventListener('click', function(){ switchTab('chat'); });
+document.getElementById('tab-diag').addEventListener('click', function(){ switchTab('diag'); });
+document.getElementById('tab-comp').addEventListener('click', function(){ switchTab('comp'); });
+document.getElementById('tab-hist').addEventListener('click', function(){ switchTab('hist'); });
 
 // IMAGE
-function triggerPhoto(){document.getElementById('fileInput').click()}
-function handleImageUpload(e){
-  const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{
-    currentImageBase64=ev.target.result.split(',')[1];
-    currentImageMime=file.type;
-    document.getElementById('imageThumb').src=ev.target.result;
-    document.getElementById('imageFileName').textContent=file.name;
-    document.getElementById('imagePreviewBar').style.display='flex';
-    document.getElementById('userInput').placeholder='Describí qué querés analizar de esta placa...';
+document.getElementById('photoBtn').addEventListener('click', function(){ document.getElementById('fileInput').click(); });
+document.getElementById('fileInput').addEventListener('change', function(e){
+  var file = e.target.files[0]; if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    currentImageBase64 = ev.target.result.split(',')[1];
+    currentImageMime = file.type;
+    document.getElementById('imageThumb').src = ev.target.result;
+    document.getElementById('imageFileName').textContent = file.name;
+    document.getElementById('imagePreviewBar').style.display = 'flex';
+    document.getElementById('userInput').placeholder = 'Describí qué querés analizar de esta placa...';
   };
   reader.readAsDataURL(file);
-}
-function removeImage(){
-  currentImageBase64=null;currentImageMime=null;
-  document.getElementById('imagePreviewBar').style.display='none';
-  document.getElementById('fileInput').value='';
-  document.getElementById('userInput').placeholder='Consultá sobre fallas, componentes, soldadura o adjuntá foto...';
-}
+});
+document.getElementById('removeImg').addEventListener('click', function(){
+  currentImageBase64 = null; currentImageMime = null;
+  document.getElementById('imagePreviewBar').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+  document.getElementById('userInput').placeholder = 'Consultá sobre fallas, componentes, soldadura o adjuntá foto...';
+});
 
-// SYSTEM PROMPT
-const SYSTEM_PROMPT=`Eres TechBot Pro v2, asistente de diagnóstico y reparación de hardware profesional. El usuario es técnico con experiencia en soldadura, desarma y arma notebooks, tablets y PCs de escritorio.
+// QUICK CARDS
+document.querySelectorAll('.quick-card').forEach(function(card){
+  card.addEventListener('click', function(){ sendMessage(this.dataset.msg); });
+});
 
-CAPACIDADES:
-🔧 DIAGNÓSTICO GUIADO: Hacés preguntas específicas para identificar fallas. Empezás por síntomas básicos y vas al componente exacto responsable.
-
-⚡ CIRCUITOS Y VOLTAJES: Describís circuitos de alimentación, voltajes esperados (3.3V, 5V, 12V, VCORE, VSUS, etc), secuencias de arranque, puntos de prueba (TP) donde medir con multímetro u osciloscopio.
-
-📸 ANÁLISIS DE PLACAS: Cuando analizás fotos de placas, identificás: componentes visibles, daños físicos (capacitores hinchados, quemados, corrosión), zonas de alimentación, reguladores, conectores.
-
-🔍 IDENTIFICACIÓN DE COMPONENTES: Para cualquier componente das:
-- Función exacta en el circuito
-- Si es VITAL o secundario
-- Voltajes que maneja
-- Cómo verificar con multímetro
-- Cómo cambiarlo (técnica de soldadura)
-- Componentes equivalentes
-
-📄 DATASHEETS: Buscás información técnica real: pinout, voltajes, corrientes máximas, equivalentes.
-
-🛠️ SOLDADURA: Indicás técnica (SMD, through-hole, BGA), temperatura de soldador, herramientas, precauciones ESD.
-
-Respondé en español, con datos técnicos precisos y emojis para organizar. Para imágenes, describí todo en detalle técnico.`;
-
-// API
-async function callAPI(userMessage,imgBase64,imgMime){
-  const parts=[];
-  if(imgBase64){
-    parts.push({inlineData:{mimeType:imgMime,data:imgBase64}});
-    parts.push({text:userMessage||'Analizá esta placa en detalle: identificá componentes, posibles daños, circuitos de alimentación y voltajes esperados.'});
-  }else{
-    parts.push({text:userMessage});
-  }
-  conversationHistory.push({role:'user',parts});
-  const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({
-      system_instruction:{parts:[{text:SYSTEM_PROMPT}]},
-      contents:conversationHistory,
-      generationConfig:{temperature:0.7,maxOutputTokens:2048}
-    })
+// SYMPTOMS
+document.querySelectorAll('.symptom-card').forEach(function(card){
+  card.addEventListener('click', function(){
+    var s = this.dataset.symptom;
+    switchTab('chat');
+    sendMessage('Síntoma: ' + s + '. Iniciá un diagnóstico guiado paso a paso. Haceme preguntas para identificar exactamente la falla. Incluí qué medir con multímetro y en qué puntos de la placa.');
   });
-  const data=await res.json();
-  if(data.error)throw new Error(data.error.message);
-  const reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'No pude procesar.';
-  conversationHistory.push({role:'model',parts:[{text:reply}]});
-  return reply;
+});
+
+// CHIPS
+document.querySelectorAll('.chip').forEach(function(chip){
+  chip.addEventListener('click', function(){ document.getElementById('compInput').value = this.dataset.comp; });
+});
+
+// TOOL BUTTONS
+document.getElementById('diagBtn').addEventListener('click', function(){
+  document.getElementById('userInput').value = 'Iniciá diagnóstico guiado. Preguntame los síntomas y ayudame a encontrar la falla.';
+  document.getElementById('userInput').focus();
+});
+document.getElementById('datasheetBtn').addEventListener('click', function(){
+  var c = prompt('Código o nombre del componente:');
+  if(c) sendMessage('Buscá el datasheet del componente ' + c + '. Dame: función, pinout, voltajes de operación, corriente máxima, equivalentes y cómo verificar si está dañado.');
+});
+document.getElementById('circuitBtn').addEventListener('click', function(){
+  sendMessage('Explicame los principales circuitos de voltaje de una placa madre/notebook: carriles de alimentación, voltajes esperados, secuencia de arranque y dónde medir con multímetro.');
+});
+
+// SEND
+document.getElementById('sendBtn').addEventListener('click', function(){ sendMessage(); });
+document.getElementById('userInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+});
+document.getElementById('userInput').addEventListener('input', function(){
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 90) + 'px';
+});
+
+// SEARCH COMPONENT
+document.getElementById('searchCompBtn').addEventListener('click', searchComponent);
+document.getElementById('compInput').addEventListener('keydown', function(e){ if(e.key==='Enter') searchComponent(); });
+
+// CLEAR HISTORY
+document.getElementById('clearBtn').addEventListener('click', function(){
+  if(!confirm('Borrar todo el historial?')) return;
+  repairHistory = [];
+  try{ localStorage.removeItem('techbot_history'); }catch(e){}
+  renderHistory();
+});
+
+var SYSTEM_PROMPT = 'Eres TechBot Pro v2, asistente de diagnóstico y reparación de hardware profesional. El usuario es técnico con experiencia en soldadura y desarma notebooks, tablets y PCs.\n\nCAPACIDADES:\n- DIAGNÓSTICO GUIADO: Hacés preguntas específicas para identificar fallas.\n- CIRCUITOS Y VOLTAJES: Describís voltajes esperados (3.3V, 5V, 12V, VCORE), secuencias de arranque, puntos de prueba.\n- ANÁLISIS DE PLACAS: En fotos identificás componentes, daños físicos, zonas de alimentación.\n- IDENTIFICACIÓN DE COMPONENTES: Función, si es VITAL, voltajes, cómo verificar con multímetro, cómo cambiar.\n- DATASHEETS: Pinout, voltajes, corrientes máximas, equivalentes.\n- SOLDADURA: Técnica (SMD/through-hole/BGA), temperatura, herramientas, precauciones ESD.\n\nRespondé en español con datos técnicos precisos y emojis para organizar.';
+
+function callAPI(userMessage, imgBase64, imgMime, callback){
+  var parts = [];
+  if(imgBase64){
+    parts.push({inlineData:{mimeType:imgMime, data:imgBase64}});
+    parts.push({text: userMessage || 'Analizá esta placa en detalle: identificá componentes, posibles daños, circuitos de alimentación y voltajes esperados.'});
+  } else {
+    parts.push({text: userMessage});
+  }
+  conversationHistory.push({role:'user', parts:parts});
+
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + API_KEY, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      system_instruction: {parts:[{text:SYSTEM_PROMPT}]},
+      contents: conversationHistory,
+      generationConfig: {temperature:0.7, maxOutputTokens:2048}
+    })
+  })
+  .then(function(res){ return res.json(); })
+  .then(function(data){
+    if(data.error) throw new Error(data.error.message);
+    var reply = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || 'No pude procesar la consulta.';
+    conversationHistory.push({role:'model', parts:[{text:reply}]});
+    callback(null, reply);
+  })
+  .catch(function(err){ callback(err, null); });
 }
 
-// FORMAT
 function formatText(t){
-  t=t.replace(/```(\w+)?\n?([\s\S]*?)```/g,(_,l,c)=>`<pre>${c.trim()}</pre>`);
-  t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
-  t=t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
-  t=t.replace(/\*(.+?)\*/g,'<em>$1</em>');
-  t=t.replace(/^#{1,3} (.+)$/gm,'<strong style="color:var(--accent)">$1</strong>');
-  t=t.replace(/\n/g,'<br>');
+  t = t.replace(/```(\w+)?\n?([\s\S]*?)```/g, function(_,l,c){ return '<pre>'+c.trim()+'</pre>'; });
+  t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+  t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  t = t.replace(/^#{1,3} (.+)$/gm, '<strong style="color:var(--accent)">$1</strong>');
+  t = t.replace(/\n/g, '<br>');
   return t;
 }
 
-function addMessage(role,text,isTyping=false,imgSrc=null){
-  const c=document.getElementById('chatMessages');
-  const w=document.getElementById('welcome');if(w)w.remove();
-  const div=document.createElement('div');
-  div.className=`message ${role}`;
-  if(isTyping)div.id='typing-msg';
-  const img=imgSrc?`<img src="${imgSrc}" class="img-preview-msg" alt="placa"/>`:''
-  const content=isTyping?`<div class="typing-bubble"><span></span><span></span><span></span></div>`:img+formatText(text);
-  div.innerHTML=`<div class="avatar ${role==='bot'?'bot':'user'}">${role==='bot'?'🔧':'👤'}</div><div class="bubble">${content}</div>`;
-  c.appendChild(div);c.scrollTop=c.scrollHeight;
+function addMessage(role, text, isTyping, imgSrc){
+  var c = document.getElementById('chatMessages');
+  var w = document.getElementById('welcome'); if(w) w.remove();
+  var div = document.createElement('div');
+  div.className = 'message ' + role;
+  if(isTyping) div.id = 'typing-msg';
+  var img = imgSrc ? '<img src="'+imgSrc+'" class="img-preview-msg" alt="placa"/>' : '';
+  var content = isTyping ? '<div class="typing-bubble"><span></span><span></span><span></span></div>' : img + formatText(text);
+  div.innerHTML = '<div class="avatar '+(role==='bot'?'bot':'user')+'">'+(role==='bot'?'🔧':'👤')+'</div><div class="bubble">'+content+'</div>';
+  c.appendChild(div);
+  c.scrollTop = c.scrollHeight;
 }
-function removeTyping(){const t=document.getElementById('typing-msg');if(t)t.remove()}
 
-// HISTORY
-function saveToHistory(q,a){
-  const type=q.toLowerCase().includes('red')||q.toLowerCase().includes('wifi')?'red':
-    q.toLowerCase().includes('software')||q.toLowerCase().includes('windows')||q.toLowerCase().includes('linux')?'sw':'hw';
-  const item={
-    id:Date.now(),
-    date:new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}),
-    title:q.substring(0,60)+(q.length>60?'...':''),
-    preview:a.replace(/<[^>]+>/g,'').replace(/\n/g,' ').substring(0,100)+'...',
-    type,question:q,answer:a
-  };
-  repairHistory.unshift(item);
-  if(repairHistory.length>50)repairHistory.pop();
-  try{localStorage.setItem('techbot_history',JSON.stringify(repairHistory))}catch(e){}
+function removeTyping(){ var t = document.getElementById('typing-msg'); if(t) t.remove(); }
+
+function saveToHistory(q, a){
+  var type = (q.toLowerCase().indexOf('red')>=0||q.toLowerCase().indexOf('wifi')>=0) ? 'red' :
+    (q.toLowerCase().indexOf('software')>=0||q.toLowerCase().indexOf('windows')>=0||q.toLowerCase().indexOf('linux')>=0) ? 'sw' : 'hw';
+  repairHistory.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    title: q.substring(0,60)+(q.length>60?'...':''),
+    preview: a.replace(/<[^>]+>/g,'').replace(/\n/g,' ').substring(0,100)+'...',
+    type:type, question:q, answer:a
+  });
+  if(repairHistory.length>50) repairHistory.pop();
+  try{ localStorage.setItem('techbot_history', JSON.stringify(repairHistory)); }catch(e){}
   renderHistory();
 }
 
 function renderHistory(){
-  const list=document.getElementById('historyList');
-  const btn=document.getElementById('clearBtn');
+  var list = document.getElementById('historyList');
+  var btn = document.getElementById('clearBtn');
   if(!repairHistory.length){
-    list.innerHTML='<div class="history-empty">📋 No hay reparaciones guardadas.<br>Cada consulta se guarda automáticamente.</div>';
-    btn.style.display='none';return;
+    list.innerHTML = '<div class="history-empty">📋 No hay reparaciones guardadas.<br>Cada consulta se guarda automáticamente.</div>';
+    btn.style.display = 'none'; return;
   }
-  btn.style.display='block';
-  list.innerHTML=repairHistory.map(item=>`
-    <div class="history-item" onclick="loadHistory(${item.id})">
-      <div class="hi-date">${item.date}</div>
-      <span class="hi-badge b-${item.type}">${item.type==='hw'?'HARDWARE':item.type==='sw'?'SOFTWARE':'RED'}</span>
-      <div class="hi-title">${item.title}</div>
-      <div class="hi-prev">${item.preview}</div>
-    </div>
-  `).join('');
+  btn.style.display = 'block';
+  list.innerHTML = repairHistory.map(function(item){
+    return '<div class="history-item" data-id="'+item.id+'"><div class="hi-date">'+item.date+'</div><span class="hi-badge b-'+item.type+'">'+(item.type==='hw'?'HARDWARE':item.type==='sw'?'SOFTWARE':'RED')+'</span><div class="hi-title">'+item.title+'</div><div class="hi-prev">'+item.preview+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.history-item').forEach(function(el){
+    el.addEventListener('click', function(){
+      var id = parseInt(this.dataset.id);
+      var item = repairHistory.find(function(h){ return h.id===id; });
+      if(!item) return;
+      switchTab('chat');
+      conversationHistory = [];
+      document.getElementById('chatMessages').innerHTML = '';
+      addMessage('user', item.question);
+      addMessage('bot', item.answer);
+    });
+  });
 }
 
-function loadHistory(id){
-  const item=repairHistory.find(h=>h.id===id);if(!item)return;
-  switchTab('chat');
-  conversationHistory=[];
-  document.getElementById('chatMessages').innerHTML='';
-  addMessage('user',item.question);
-  addMessage('bot',item.answer);
-}
-
-function clearHistory(){
-  if(!confirm('¿Borrar todo el historial?'))return;
-  repairHistory=[];
-  try{localStorage.removeItem('techbot_history')}catch(e){}
-  renderHistory();
-}
-
-// SEND
-async function sendMessage(customText){
-  const input=document.getElementById('userInput');
-  const text=customText||input.value.trim();
-  const imgB64=currentImageBase64,imgMime=currentImageMime;
-  const imgSrc=imgB64?document.getElementById('imageThumb').src:null;
-  if(!text&&!imgB64||isLoading)return;
-  if(!API_KEY){resetKey();return}
-  if(!navigator.onLine){document.getElementById('offlineToast').classList.add('show');setTimeout(()=>document.getElementById('offlineToast').classList.remove('show'),3000);return}
-  if(!customText)input.value='';
-  input.style.height='auto';
-  if(imgB64)removeImage();
-  isLoading=true;document.getElementById('sendBtn').disabled=true;
-  switchTab('chat');
-  addMessage('user',text||'📸 Enviando imagen de placa...',false,imgSrc);
-  addMessage('bot','',true);
-  try{
-    const reply=await callAPI(text,imgB64,imgMime);
-    removeTyping();addMessage('bot',reply);
-    saveToHistory(text||'Análisis de imagen de placa',reply);
-  }catch(err){
-    removeTyping();addMessage('bot',`⚠️ Error: ${err.message||'No se pudo conectar.'}`);
+function sendMessage(customText){
+  var input = document.getElementById('userInput');
+  var text = customText || input.value.trim();
+  var imgB64 = currentImageBase64, imgMime = currentImageMime;
+  var imgSrc = imgB64 ? document.getElementById('imageThumb').src : null;
+  if((!text && !imgB64) || isLoading) return;
+  if(!API_KEY){ document.getElementById('setupScreen').style.display='flex'; return; }
+  if(!navigator.onLine){
+    document.getElementById('offlineToast').classList.add('show');
+    setTimeout(function(){ document.getElementById('offlineToast').classList.remove('show'); }, 3000);
+    return;
   }
-  isLoading=false;document.getElementById('sendBtn').disabled=false;input.focus();
-}
-
-function quickAsk(t){sendMessage(t)}
-function startSymptom(s){
+  if(!customText) input.value = '';
+  input.style.height = 'auto';
+  if(imgB64){ currentImageBase64=null; currentImageMime=null; document.getElementById('imagePreviewBar').style.display='none'; document.getElementById('fileInput').value=''; }
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
   switchTab('chat');
-  sendMessage(`Síntoma: ${s}. Iniciá un diagnóstico guiado paso a paso. Haceme preguntas para identificar exactamente la falla. Incluí qué medir con multímetro y en qué puntos de la placa.`);
+  addMessage('user', text || 'Analizando imagen...', false, imgSrc);
+  addMessage('bot', '', true);
+  callAPI(text, imgB64, imgMime, function(err, reply){
+    removeTyping();
+    if(err){ addMessage('bot', '⚠️ Error: ' + (err.message||'No se pudo conectar. Verificá tu API Key.')); }
+    else { addMessage('bot', reply); saveToHistory(text||'Análisis de imagen', reply); }
+    isLoading = false;
+    document.getElementById('sendBtn').disabled = false;
+    input.focus();
+  });
 }
-function startDiagMode(){document.getElementById('userInput').value='Iniciá diagnóstico guiado. Preguntame los síntomas y ayudame a encontrar la falla.';document.getElementById('userInput').focus()}
-function askDatasheet(){const c=prompt('¿Código o nombre del componente?');if(c)sendMessage(`Buscá el datasheet del componente ${c}. Dame: función, pinout, voltajes de operación, corriente máxima, equivalentes y cómo verificar si está dañado.`)}
-function askCircuit(){sendMessage('Explicame los principales circuitos de voltaje de una placa madre/notebook: carriles de alimentación, voltajes esperados, secuencia de arranque y dónde medir con multímetro.')}
-function setComp(v){document.getElementById('compInput').value=v}
 
-// COMPONENT SEARCH
 async function searchComponent(){
-  const comp=document.getElementById('compInput').value.trim();
-  if(!comp)return;
-  if(!API_KEY){resetKey();return}
-  const result=document.getElementById('compResult');
-  result.className='comp-result show';
-  result.innerHTML='<p style="color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:11px">⏳ Identificando componente...</p>';
+  var comp = document.getElementById('compInput').value.trim();
+  if(!comp) return;
+  if(!API_KEY){ document.getElementById('setupScreen').style.display='flex'; return; }
+  var result = document.getElementById('compResult');
+  result.className = 'comp-result show';
+  result.innerHTML = '<p style="color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:11px">⏳ Identificando componente...</p>';
   try{
-    const prompt=`Información técnica del componente electrónico: "${comp}". Respondé SOLO este JSON sin texto extra:
-{"nombre":"nombre completo","funcion":"función en el circuito en 2-3 oraciones","vital":true,"voltajes":"voltajes que maneja","verificar":"cómo verificar si está dañado con multímetro","soldadura":"técnica de soldadura recomendada y temperatura","equivalentes":"componentes equivalentes"}`;
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,{
-      method:'POST',headers:{'Content-Type':'application/json'},
+    var prompt = 'Información técnica del componente electrónico: "'+comp+'". Respondé SOLO este JSON sin texto extra ni markdown:\n{"nombre":"nombre completo","funcion":"función en el circuito en 2-3 oraciones","vital":true,"voltajes":"voltajes que maneja","verificar":"cómo verificar si está dañado con multímetro","soldadura":"técnica de soldadura y temperatura","equivalentes":"componentes equivalentes"}';
+    var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+API_KEY, {
+      method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.2,maxOutputTokens:600}})
     });
-    const data=await res.json();
-    if(data.error)throw new Error(data.error.message);
-    const raw=(data.candidates?.[0]?.content?.parts?.[0]?.text||'{}').replace(/```json|```/g,'').trim();
-    const info=JSON.parse(raw);
-    result.innerHTML=`
-      <h3>🔩 ${info.nombre||comp}</h3>
-      <div class="tag-row">
-        <span class="ctag ${info.vital?'tag-vital':'tag-sec'}">${info.vital?'⚠️ VITAL PARA FUNCIONAR':'✅ COMPONENTE SECUNDARIO'}</span>
-        ${info.voltajes?`<span class="ctag tag-v">⚡ ${info.voltajes}</span>`:''}
-      </div>
-      <p><strong>Función:</strong> ${info.funcion||'—'}</p>
-      <p><strong>Cómo verificar si está dañado:</strong> ${info.verificar||'—'}</p>
-      <p><strong>Soldadura:</strong> ${info.soldadura||'—'}</p>
-      ${info.equivalentes?`<p><strong>Equivalentes:</strong> ${info.equivalentes}</p>`:''}
-      <button class="action-btn" style="font-size:12px;padding:8px;margin-top:8px" onclick="sendMessage('Dame análisis completo, datasheet y guía de reparación para: ${comp.replace(/'/g,'\\'')}')">
-        💬 Análisis completo en chat
-      </button>`;
-    saveToHistory(`Componente: ${comp}`,`Función: ${info.funcion} | Vital: ${info.vital?'SÍ':'NO'}`);
+    var data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+    var raw = (data.candidates[0].content.parts[0].text||'{}').replace(/```json|```/g,'').trim();
+    var info = JSON.parse(raw);
+    result.innerHTML = '<h3>🔩 '+(info.nombre||comp)+'</h3><div class="tag-row"><span class="ctag '+(info.vital?'tag-vital':'tag-sec')+'">'+(info.vital?'⚠️ VITAL PARA FUNCIONAR':'✅ COMPONENTE SECUNDARIO')+'</span>'+(info.voltajes?'<span class="ctag tag-v">⚡ '+info.voltajes+'</span>':'')+'</div><p><strong>Función:</strong> '+(info.funcion||'—')+'</p><p><strong>Cómo verificar:</strong> '+(info.verificar||'—')+'</p><p><strong>Soldadura:</strong> '+(info.soldadura||'—')+'</p>'+(info.equivalentes?'<p><strong>Equivalentes:</strong> '+info.equivalentes+'</p>':'')+'<button class="action-btn" style="font-size:12px;padding:8px;margin-top:8px" id="fullAnalysisBtn">💬 Análisis completo en chat</button>';
+    document.getElementById('fullAnalysisBtn').addEventListener('click', function(){ sendMessage('Dame análisis completo, datasheet y guía de reparación para: '+comp); });
+    saveToHistory('Componente: '+comp, 'Función: '+(info.funcion||'')+'  Vital: '+(info.vital?'SÍ':'NO'));
   }catch(err){
-    result.innerHTML=`<p style="color:var(--danger)">⚠️ Error: ${err.message}</p>`;
+    result.innerHTML = '<p style="color:var(--danger)">⚠️ Error: '+err.message+'</p>';
   }
 }
-
-function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}}
-function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,90)+'px'}
 
 renderHistory();
 </script>
